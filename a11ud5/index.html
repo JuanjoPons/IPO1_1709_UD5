@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A11UD5 · Escape room laboral</title>
+<style>
+:root{--navy:#1f3450;--ink:#1c2a3a;--ink2:#4a5a6b;--bg:#eef2f6;--card:#fff;--line:#cdd7e0;--teal:#1f6570;--mint:#d5ebe6;--sun:#f3b63f;--sun2:#fdf0d2;--ok:#17663b;--okb:#e2f3e8;--no:#a3261b;--nob:#fceae8;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #d9700a;outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header b{font-size:1.05rem;margin-right:auto}
+header button{background:none;border:1px solid #8fa3ba;color:#fff;border-radius:8px;padding:5px 12px;min-height:36px}
+header button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
+.stat{font-variant-numeric:tabular-nums}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;line-height:1.2;margin:.2em 0 .5em;text-wrap:balance}
+h2{font-size:1.2rem;margin:1.2em 0 .4em}
+h1:focus{outline:none}
+p{margin:.5em 0;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;min-height:44px}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.hint{background:var(--sun2);color:#4d3500;border:2px solid var(--sun)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+label{font-weight:700}
+input[type=text]{border:2px solid #7d8fa1;border-radius:10px;padding:9px 12px;background:#fff;min-height:44px;width:100%}
+select{border:2px solid #7d8fa1;border-radius:10px;padding:9px;background:#fff;min-height:44px;width:100%}
+.scene{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}
+.z{cursor:not-allowed}.z.open{cursor:pointer}.z.lock{opacity:.5}
+.z .halo{fill:none;stroke:none}.z.now .halo{stroke:var(--sun);stroke-width:7}
+.z:focus-visible{outline:none}.z:focus-visible .halo{stroke:#d9700a;stroke-width:9}
+.steps{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.steps button{width:100%;height:100%;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px;text-align:left;min-height:44px;line-height:1.3}
+.steps button[disabled]{color:#5c6b7a;background:#e6ebf0;cursor:not-allowed}
+.steps .now{border-color:var(--sun);background:var(--sun2);font-weight:700}.steps .done{background:var(--okb);border-color:var(--ok)}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.story{border-radius:var(--r);background:var(--mint);padding:12px 16px}
+.tray,.zones{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:2px solid var(--teal);border-radius:10px;padding:8px 12px;text-align:left;min-height:44px}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff}
+.chip.ok{border-color:var(--ok);background:var(--okb)}.chip.no{border-color:var(--no);background:var(--nob)}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.zone{border:2px dashed #7d8fa1;border-radius:var(--r);padding:10px;min-height:150px;background:#f7f9fb}
+.zh{width:100%;background:none;border:0;font-weight:700;font-size:1.05rem;min-height:44px}
+.zone.aim{border-color:var(--teal);background:var(--mint)}
+.zone .chip{width:100%;margin-top:6px}
+.q{border-top:1px solid var(--line);padding:14px 0}.q:first-child{border-top:0}
+.q .fb,.fb{margin:.5em 0 0;padding:8px 12px;border-radius:8px}
+.fb.ok{background:var(--okb);color:var(--ok)}.fb.no{background:var(--nob);color:var(--no)}.fb.tip{background:var(--sun2);color:#4d3500}
+input.num{display:block;max-width:240px;margin-top:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:9px 12px;margin:7px 0;font-weight:400;background:#fff;cursor:pointer}
+.opt:has(input:checked){border-color:var(--navy);background:#e8eef5}
+.opt input{margin-top:.35em;accent-color:var(--navy)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0}
+.slip{border:2px solid var(--navy);border-radius:10px;overflow:hidden;background:#fff}
+.slip h3{margin:0;background:var(--navy);color:#fff;padding:8px 14px;font-size:1.05rem}
+.slip button{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:#fff;padding:10px 14px;min-height:48px}
+.slip button[aria-pressed=true]{background:#fbd9d5}
+.slip .l{border:2px solid var(--navy);border-radius:6px;text-align:center;font-weight:700}
+.slip .v{font-variant-numeric:tabular-nums;text-align:right}
+.code{border:3px solid var(--sun);background:var(--sun2)}
+.code input{max-width:240px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.mark{font-size:2.6rem;font-weight:700;color:var(--navy);line-height:1}
+.links a{color:#144f86}
+@media(max-width:560px){.zones{grid-template-columns:1fr}.slip button{grid-template-columns:34px 1fr}.slip .v{grid-column:2;text-align:left}}
+@media print{header button,.noprint{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<header><b id="hd"></b><span class="stat" id="st"></span><button id="es" lang="es">Castellano</button><button id="ca" lang="ca">Català</button></header>
+<main id="app"></main>
+<script>
+(function(){
+"use strict";
+var KEY="a11ud5-escape-v1";
+var L=/[?&]lang=ca\b/.test(location.search)?1:0;
+var T=function(x){return Array.isArray(x)?x[L]:x};
+var LINKS=[
+ [["Convenio del metal de Illes Balears 2026-2029 (BOIB)","Conveni del metall de les Illes Balears 2026-2029 (BOIB)"],"https://www.caib.es/eboibfront/es/2026/12330/720029/resolucion-de-la-consejera-de-trabajo-funcion-publ"],
+ [["Convenio estatal del metal (BOE), arts. 30 a 34","Conveni estatal del metall (BOE), arts. 30 a 34"],"https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-479"],
+ [["Estatuto de los Trabajadores (BOE)","Estatut dels Treballadors (BOE)"],"https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"]];
+var U={
+ title:["Escape room laboral: el primer día en el taller náutico","Escape room laboral: el primer dia al taller nàutic"],
+ intro:["Acabáis de firmar como técnicos en mantenimiento de embarcaciones de recreo en un taller náutico de Maó. Es vuestro primer día y la nave se ha quedado cerrada. Para salir hay que resolver cinco retos. Cada reto da un código que abre el candado del siguiente.","Acabeu de signar com a tècnics en manteniment d'embarcacions d'esbarjo en un taller nàutic de Maó. És el vostre primer dia i la nau ha quedat tancada. Per sortir cal resoldre cinc reptes. Cada repte dona un codi que obre el cadenat del següent."],
+ rules:[["Formad un equipo de 3 o 4 personas.","Tened abiertos el convenio y el Estatuto: los necesitaréis en los retos 2, 3, 4 y 5.","Puntúa el primer intento de cada respuesta. Después podéis corregir hasta acertar.","Cada pista resta 0,25 puntos, con un máximo de 1 punto.","El progreso se guarda en este navegador: podéis parar y seguir más tarde."],["Formeu un equip de 3 o 4 persones.","Tingueu oberts el conveni i l'Estatut: els necessitareu als reptes 2, 3, 4 i 5.","Puntua el primer intent de cada resposta. Després podeu corregir fins a encertar.","Cada pista resta 0,25 punts, amb un màxim d'1 punt.","El progrés es desa en aquest navegador: podeu aturar-vos i continuar més tard."]],
+ team:["Nombres y apellidos del equipo","Noms i cognoms de l'equip"], member:["Persona","Persona"], opt:["(opcional)","(opcional)"],
+ privacy:["Los nombres solo se guardan en este navegador, para la pantalla final.","Els noms només es desen en aquest navegador, per a la pantalla final."],
+ start:["Entrar en la nave","Entrar a la nau"], need:["Escribid al menos un nombre para empezar.","Escriviu almenys un nom per començar."],
+ docs:["Documentos","Documents"], hub:["La nave del taller","La nau del taller"], hubp:["Entrad en la zona marcada en amarillo.","Entreu a la zona marcada en groc."],
+ back:["Volver a la nave","Tornar a la nau"], check:["Comprobar","Comprovar"], hint:["Pista (−0,25)","Pista (−0,25)"], hintT:["Pista","Pista"],
+ codeT:["Candado","Cadenat"], codeL:["Código","Codi"], openB:["Abrir el candado","Obrir el cadenat"], codeNo:["El candado no se abre. Revisad el código.","El cadenat no s'obre. Reviseu el codi."],
+ incom:["Completad todas las respuestas antes de comprobar.","Completeu totes les respostes abans de comprovar."],
+ partial:["Hay respuestas que revisar. Corregidlas y volved a comprobar.","Hi ha respostes per revisar. Corregiu-les i torneu a comprovar."],
+ solved:["Reto resuelto.","Repte resolt."], done:["resuelto","resolt"], locked:["cerrado","tancat"], now:["abierto","obert"],
+ time:["Tiempo","Temps"], hints:["Pistas","Pistes"],
+ end:["¡Habéis salido de la nave!","Heu sortit de la nau!"], endp:["Haced una captura de esta pantalla o guardadla en PDF y subidla a la plataforma del aula.","Feu una captura d'aquesta pantalla o deseu-la en PDF i pugeu-la a la plataforma de l'aula."],
+ score:["Puntuación","Puntuació"], total:["Nota final","Nota final"], crit:["Criterio","Criteri"], pts:["Puntos","Punts"], date:["Fecha","Data"],
+ print:["Imprimir / guardar como PDF","Imprimir / desar com a PDF"], again:["Empezar de nuevo","Començar de nou"], sure:["Se borrarán los nombres y el progreso. ¿Continuar?","S'esborraran els noms i el progrés. Voleu continuar?"],
+ choose:["Elige un recurso","Tria un recurs"], tray:["Tarjetas","Targetes"]
+};
+var R=[
+{ // 1
+ name:["La taquilla","La taquilla"], sub:["Derechos y deberes","Drets i deures"], ce:"RA3a", max:2, code:"10",
+ story:["Para abrir la taquilla hay que ordenar las tarjetas: ¿es un derecho o un deber? Arrastrad cada tarjeta, o tocadla y tocad después su columna.","Per obrir la taquilla cal ordenar les targetes: és un dret o un deure? Arrossegueu cada targeta, o toqueu-la i toqueu després la seva columna."],
+ hints:[["Un derecho lo puede exigir la persona trabajadora (art. 4 del Estatuto). Un deber lo puede exigir la empresa (art. 5).","Un dret el pot exigir la persona treballadora (art. 4 de l'Estatut). Un deure el pot exigir l'empresa (art. 5)."]],
+ rule:["El código es el número de tarjetas bien colocadas.","El codi és el nombre de targetes ben col·locades."],
+ cols:[["Derecho","Dret"],["Deber","Deure"]],
+ cards:[[["Ocupación efectiva","Ocupació efectiva"],0],[["Actuar con buena fe y diligencia","Actuar amb bona fe i diligència"],1],[["Formación profesional en el trabajo","Formació professional a la feina"],0],[["Cobrar puntualmente el salario","Cobrar puntualment el salari"],0],[["Cumplir las medidas de prevención de riesgos","Complir les mesures de prevenció de riscos"],1],[["Integridad física, seguridad e higiene","Integritat física, seguretat i higiene"],0],[["Cumplir las órdenes de la empresa en el ejercicio regular de sus facultades","Complir les ordres de l'empresa en l'exercici regular de les seves facultats"],1],[["No sufrir discriminación","No patir discriminació"],0],[["No concurrir con la actividad de la empresa, en los términos de la ley","No concórrer amb l'activitat de l'empresa, en els termes de la llei"],1],[["Respeto a la intimidad y a la dignidad","Respecte a la intimitat i a la dignitat"],0]]
+},
+{ // 2
+ name:["La oficina","L'oficina"], sub:["Buscar en el convenio","Cercar al conveni"], ce:"RA3a", max:2, code:"1770221",
+ story:["Estáis en la oficina del astillero. La dirección os da dos contratos y os pide que reviséis las condiciones con el convenio del metal de Illes Balears 2026-2029. Tened abierta la tabla salarial de 2027.","Sou a l'oficina de la drassana. La direcció us dona dos contractes i us demana que en reviseu les condicions amb el conveni del metall de les Illes Balears 2026-2029. Tingueu oberta la taula salarial de 2027."],
+ hints:[["Jornada: buscad el artículo 22 del convenio.","Jornada: cerqueu l'article 22 del conveni."],["Vacaciones: artículo 25. No se pueden sustituir por dinero.","Vacances: article 25. No es poden substituir per diners."],["Salario: anexo de tablas salariales, tabla de 2027, fila del nivel y columna «salario anual».","Salari: annex de taules salarials, taula de 2027, fila del nivell i columna «salari anual»."],["Periodo de prueba: el artículo 44 remite al convenio estatal, artículo 31. Fijaos en el grupo, no en el nivel.","Període de prova: l'article 44 remet al conveni estatal, article 31. Fixeu-vos en el grup, no en el nivell."]],
+ rule:["El código une tres cifras del convenio: jornada, vacaciones y meses de prueba de los grupos 4 y 5.","El codi uneix tres xifres del conveni: jornada, vacances i mesos de prova dels grups 4 i 5."],
+ qs:[
+ {q:["¿Cuál es la jornada máxima anual de trabajo efectivo, en horas?","Quina és la jornada màxima anual de treball efectiu, en hores?"],n:1770,no:["Buscad el artículo sobre jornada.","Cerqueu l'article sobre jornada."],ex:["1.770 horas (art. 22).","1.770 hores (art. 22)."]},
+ {q:["¿Cuántos días laborables de vacaciones retribuidas corresponden al año?","Quants dies laborables de vacances retribuïdes corresponen a l'any?"],n:22,no:["Buscad el artículo sobre vacaciones.","Cerqueu l'article sobre vacances."],ex:["22 días laborables, que no se pueden sustituir por dinero (art. 25).","22 dies laborables, que no es poden substituir per diners (art. 25)."]},
+ {q:["¿Cuánto cobra al año en 2027 un oficial o una oficial de 1.ª administrativo (nivel 4.1)? En euros, con decimales.","Quant cobra l'any 2027 un oficial o una oficial de 1a administratiu (nivell 4.1)? En euros, amb decimals."],n:25727.15,no:["Comprobad que miráis la tabla de 2027 y la columna del salario anual.","Comproveu que mireu la taula de 2027 i la columna del salari anual."],ex:["25.727,15 € (anexo, tabla de 2027).","25.727,15 € (annex, taula de 2027)."]},
+ {q:["¿Y un oficial o una oficial de 2.ª administrativo, o delineante de 2.ª (nivel 5.5)?","I un oficial o una oficial de 2a administratiu, o delineant de 2a (nivell 5.5)?"],n:22522.58,no:["Comprobad la fila del nivel 5.5 en la tabla de 2027.","Comproveu la fila del nivell 5.5 a la taula de 2027."],ex:["22.522,58 €. Vuestro perfil, oficial de 2.ª de oficio (nivel 5.4), cobra 22.546,37 €.","22.522,58 €. El vostre perfil, oficial de 2a d'ofici (nivell 5.4), cobra 22.546,37 €."]},
+ {q:["¿Cuántos meses puede durar como máximo el periodo de prueba en los niveles 4.1 y 5.5?","Quants mesos pot durar com a màxim el període de prova als nivells 4.1 i 5.5?"],n:1,no:["Fijaos en el grupo profesional: 4 y 5.","Fixeu-vos en el grup professional: 4 i 5."],ex:["1 mes en los dos casos: son los grupos 4 y 5.","1 mes en els dos casos: són els grups 4 i 5."]},
+ {q:["Marta entra como ingeniera (grupo 1). ¿Cuál es su periodo de prueba máximo?","La Marta entra com a enginyera (grup 1). Quin és el seu període de prova màxim?"],o:[["2 meses","2 mesos"],["15 días","15 dies"],["6 meses","6 mesos"]],a:2,no:["Revisad la lista de grupos del convenio estatal.","Reviseu la llista de grups del conveni estatal."],ex:["Grupo 1: hasta 6 meses.","Grup 1: fins a 6 mesos."]},
+ {q:["Pablo entra como peón (grupo 7) y le quieren fijar 2 meses de prueba. ¿Es correcto?","En Pablo entra com a peó (grup 7) i li volen fixar 2 mesos de prova. És correcte?"],o:[["No, el máximo es 15 días","No, el màxim és 15 dies"],["Sí, si lo acepta por escrito","Sí, si ho accepta per escrit"],["No, el máximo es 1 mes","No, el màxim és 1 mes"]],a:0,no:["El contrato no puede empeorar lo que fija el convenio. Buscad el grupo 7.","El contracte no pot empitjorar el que fixa el conveni. Cerqueu el grup 7."],ex:["Grupo 7: hasta 15 días.","Grup 7: fins a 15 dies."]},
+ {q:["Laia firma un contrato formativo para la práctica profesional (antes, «en prácticas») con un certificado de nivel 2. ¿Cuánto puede durar la prueba?","La Laia signa un contracte formatiu per a la pràctica professional (abans, «en pràctiques») amb un certificat de nivell 2. Quant pot durar la prova?"],o:[["Hasta 2 meses","Fins a 2 mesos"],["Hasta 1 mes","Fins a 1 mes"],["No puede haber prueba","No hi pot haver prova"]],a:1,no:["El límite depende del nivel del certificado.","El límit depèn del nivell del certificat."],ex:["1 mes con certificado de nivel 1 o 2.","1 mes amb certificat de nivell 1 o 2."]}]
+},
+{ // 3
+ name:["El ordenador","L'ordinador"], sub:["La nómina","La nòmina"], ce:"RA3a", max:1, code:"3CEF",
+ story:["En la pantalla está el borrador de la nómina de febrero de 2027 de Laia, delineante de 2.ª (nivel 5.5). Tiene 3 errores. Marcad las zonas incorrectas. El registro de jornada dice que Laia trabajó 20 días e hizo 6 horas extra, y se pactó pagarlas.","A la pantalla hi ha l'esborrany de la nòmina de febrer de 2027 de la Laia, delineant de 2a (nivell 5.5). Té 3 errors. Marqueu les zones incorrectes. El registre de jornada diu que la Laia va treballar 20 dies i va fer 6 hores extra, i es va pactar pagar-les."],
+ hints:[["Comparad el salario base y el C/S con la tabla de 2027. Después mirad qué trabajo no se paga y qué complemento no cotiza.","Compareu el salari base i el C/S amb la taula de 2027. Després mireu quina feina no es paga i quin complement no cotitza."]],
+ rule:["El código es el número de errores seguido de las letras de sus zonas, en orden alfabético.","El codi és el nombre d'errors seguit de les lletres de les seves zones, en ordre alfabètic."],
+ bad:"CEF",
+ lines:[["A",["Categoría: delineante de 2.ª","Categoria: delineant de 2a"],["Grupo 5 · nivel 5.5","Grup 5 · nivell 5.5"]],["B",["Periodo de liquidación","Període de liquidació"],["1 a 28 de febrero","1 a 28 de febrer"]],["C",["Salario base mensual","Salari base mensual"],["1.457,14 € · cotiza: sí","1.457,14 € · cotitza: sí"]],["D",["Complemento salarial (C/S): 20 días × 4,02 €","Complement salarial (C/S): 20 dies × 4,02 €"],["80,40 € · cotiza: sí","80,40 € · cotitza: sí"]],["E",["Horas extraordinarias: 6 h","Hores extraordinàries: 6 h"],["0,00 € · cotiza: sí","0,00 € · cotitza: sí"]],["F",["Plus de guardia pactado","Plus de guàrdia pactat"],["90,00 € · cotiza: no","90,00 € · cotitza: no"]],["G",["Pagas extra: julio y diciembre","Pagues extra: juliol i desembre"],["No se cobran este mes","No es cobren aquest mes"]]],
+ no:["No coincide. Hay exactamente 3 errores: revisad la tabla de 2027 y el registro de jornada.","No coincideix. Hi ha exactament 3 errors: reviseu la taula de 2027 i el registre de jornada."],
+ ex:[["C: el salario base del nivel 5.5 en 2027 es 1.522,71 €. La nómina usa la tabla de 2026.","C: el salari base del nivell 5.5 el 2027 és 1.522,71 €. La nòmina fa servir la taula de 2026."],["E: las 6 horas extra no se han pagado. En dinero, se abonan con un 40 % de incremento (art. 34 del convenio).","E: les 6 hores extra no s'han pagat. En diners, s'abonen amb un 40 % d'increment (art. 34 del conveni)."],["F: el plus de guardia retribuye trabajo, así que es salario y tiene que cotizar.","F: el plus de guàrdia retribueix treball, així que és salari i ha de cotitzar."]]
+},
+{ // 4
+ name:["El taller","El taller"], sub:["Condiciones de trabajo","Condicions de treball"], ce:"RA3a", max:2, code:"BCAC",
+ story:["Junto al casco, el equipo os plantea cuatro casos reales del varadero. Resolvedlos con el convenio o con el Estatuto.","Al costat del buc, l'equip us planteja quatre casos reals del varador. Resoleu-los amb el conveni o amb l'Estatut."],
+ hints:[["Horas extra: art. 35 ET y art. 34 del convenio. Cambio de turno: art. 41 ET. Baja: arts. 45 y 48 ET. Cierre: art. 47 ET y art. 25 del convenio.","Hores extra: art. 35 ET i art. 34 del conveni. Canvi de torn: art. 41 ET. Baixa: arts. 45 i 48 ET. Tancament: art. 47 ET i art. 25 del conveni."]],
+ rule:["El código son las letras de las cuatro respuestas correctas, en orden.","El codi són les lletres de les quatre respostes correctes, en ordre."],
+ letters:true,
+ qs:[
+ {q:["Caso 1. En temporada alta, tu responsable te pide 3 horas más cada día. ¿Qué límites hay?","Cas 1. En temporada alta, el teu responsable et demana 3 hores més cada dia. Quins límits hi ha?"],o:[["Son obligatorias en temporada alta y se pagan igual que cualquier hora ordinaria de trabajo","Són obligatòries en temporada alta i es paguen igual que qualsevol hora ordinària de treball"],["Son voluntarias salvo pacto, con un máximo de 80 al año, y se compensan","Són voluntàries llevat de pacte, amb un màxim de 80 a l'any, i es compensen"],["No tienen límite si la empresa avisa con cinco días y las anota en el registro","No tenen límit si l'empresa avisa amb cinc dies i les anota al registre"]],a:1,no:["Leed el art. 35 del Estatuto, apartados 2 y 4.","Llegiu l'art. 35 de l'Estatut, apartats 2 i 4."],ex:["Art. 35 ET. El convenio prefiere el descanso; si se pagan, un 40 % más (art. 34). Las compensadas con descanso en 4 meses no cuentan para las 80. Entre jornadas debe haber 12 horas.","Art. 35 ET. El conveni prefereix el descans; si es paguen, un 40 % més (art. 34). Les compensades amb descans en 4 mesos no compten per a les 80. Entre jornades hi ha d'haver 12 hores."]},
+ {q:["Caso 2. Te cambian del turno de mañana al de tarde de forma permanente y sin avisar. ¿Es correcto?","Cas 2. Et canvien del torn de matí al de tarda de manera permanent i sense avisar. És correcte?"],o:[["Sí, la empresa organiza los turnos y puede cambiarlos cuando lo necesite sin dar explicaciones","Sí, l'empresa organitza els torns i els pot canviar quan ho necessiti sense donar explicacions"],["No, un cambio de turno nunca es posible, aunque la empresa lo justifique y avise antes","No, un canvi de torn mai no és possible, encara que l'empresa el justifiqui i avisi abans"],["No, es una modificación sustancial: necesita causa y 15 días de preaviso","No, és una modificació substancial: necessita causa i 15 dies de preavís"]],a:2,no:["Mirad si el turno está en la lista del art. 41 del Estatuto.","Mireu si el torn és a la llista de l'art. 41 de l'Estatut."],ex:["Art. 41 ET. Si te perjudica, puedes impugnarla o rescindir el contrato con 20 días de salario por año, con un máximo de 9 meses.","Art. 41 ET. Si et perjudica, pots impugnar-la o rescindir el contracte amb 20 dies de salari per any, amb un màxim de 9 mesos."]},
+ {q:["Caso 3. Estás de baja por un accidente en el varadero. ¿Qué pasa con tu contrato?","Cas 3. Estàs de baixa per un accident al varador. Què passa amb el teu contracte?"],o:[["Queda suspendido y se te reserva el puesto","Queda suspès i se't reserva el lloc"],["Se extingue y tendrás preferencia si la empresa vuelve a contratar","S'extingeix i tindràs preferència si l'empresa torna a contractar"],["Sigue igual y la empresa puede pedirte tareas sencillas desde casa","Continua igual i l'empresa et pot demanar tasques senzilles des de casa"]],a:0,no:["Buscad la incapacidad temporal en el art. 45 del Estatuto.","Cerqueu la incapacitat temporal a l'art. 45 de l'Estatut."],ex:["Es una suspensión por incapacidad temporal (arts. 45 y 48 ET). En accidente de trabajo, la empresa completa la prestación hasta la base de cotización durante un máximo de un año (art. 28 del convenio).","És una suspensió per incapacitat temporal (arts. 45 i 48 ET). En accident de treball, l'empresa completa la prestació fins a la base de cotització durant un màxim d'un any (art. 28 del conveni)."]},
+ {q:["Caso 4. La empresa quiere cerrar 15 días por obras. ¿Qué puede hacer?","Cas 4. L'empresa vol tancar 15 dies per obres. Què pot fer?"],o:[["Enviaros a casa sin sueldo, porque durante el cierre no hay trabajo que hacer en la nave","Enviar-vos a casa sense sou, perquè durant el tancament no hi ha feina per fer a la nau"],["Descontaros esos días de vacaciones avisando la semana anterior, sin necesidad de acuerdo","Descomptar-vos aquests dies de vacances avisant la setmana anterior, sense necessitat d'acord"],["Acordar vacaciones con antelación o tramitar un ERTE si hay causa","Acordar vacances amb antelació o tramitar un ERTO si hi ha causa"]],a:2,no:["La empresa no puede decidir sola. Mirad vacaciones (art. 25 del convenio) y art. 47 del Estatuto.","L'empresa no pot decidir sola. Mireu vacances (art. 25 del conveni) i art. 47 de l'Estatut."],ex:["Las vacaciones se fijan de común acuerdo y se conocen 3 meses antes (art. 25 del convenio). El ERTE exige causa, comunicación a la autoridad laboral y periodo de consultas (art. 47 ET).","Les vacances es fixen de comú acord i es coneixen 3 mesos abans (art. 25 del conveni). L'ERTO exigeix causa, comunicació a l'autoritat laboral i període de consultes (art. 47 ET)."]}]
+},
+{ // 5
+ name:["La salida","La sortida"], sub:["Recursos ante conflictos","Recursos davant conflictes"], ce:"RA3e", max:3, code:"TAMIB",
+ story:["La última puerta. Relacionad cada situación con el recurso adecuado.","L'última porta. Relacioneu cada situació amb el recurs adequat."],
+ hints:[["Pensad primero si el problema es de una persona o de toda la plantilla. Las dudas sobre qué dice el convenio las resuelve su propia comisión (art. 21).","Penseu primer si el problema és d'una persona o de tota la plantilla. Els dubtes sobre què diu el conveni els resol la seva pròpia comissió (art. 21)."]],
+ rule:["El código son las siglas del Tribunal de Arbitraje y Mediación de las Illes Balears.","El codi són les sigles del Tribunal d'Arbitratge i Mediació de les Illes Balears."],
+ res:[["Comisión paritaria del convenio","Comissió paritària del conveni"],["Papeleta de conciliación en el TAMIB y demanda ante el juzgado de lo social","Papereta de conciliació al TAMIB i demanda davant el jutjat social"],["Mediación y arbitraje (TAMIB) y proceso de conflicto colectivo","Mediació i arbitratge (TAMIB) i procés de conflicte col·lectiu"],["Denuncia ante la Inspección de Trabajo y aviso a los delegados de prevención","Denúncia davant la Inspecció de Treball i avís als delegats de prevenció"],["Comité de empresa y periodo de consultas","Comitè d'empresa i període de consultes"],["Reclamación de cantidad, con conciliación previa","Reclamació de quantitat, amb conciliació prèvia"]],
+ qs:[
+ {q:["La empresa te despide sin causa","L'empresa t'acomiada sense causa"],a:1,no:["Es un problema individual y con un plazo muy corto.","És un problema individual i amb un termini molt curt."],ex:["El plazo es de 20 días hábiles desde el despido (art. 59 ET).","El termini és de 20 dies hàbils des de l'acomiadament (art. 59 ET)."]},
+ {q:["No te han pagado varias nóminas","No t'han pagat diverses nòmines"],a:5,no:["Lo que pides es dinero que se te debe.","El que demanes són diners que se't deuen."],ex:["El convenio fija un 15 % anual de interés por la demora (art. 37).","El conveni fixa un 15 % anual d'interès per la demora (art. 37)."]},
+ {q:["Faltan medidas de seguridad en el taller","Falten mesures de seguretat al taller"],a:3,no:["¿Quién vigila que se cumpla la normativa de prevención?","Qui vigila que es compleixi la normativa de prevenció?"],ex:["Los delegados de prevención están en el art. 60 del convenio.","Els delegats de prevenció són a l'art. 60 del conveni."]},
+ {q:["Hay una discrepancia sobre cómo interpretar el convenio","Hi ha una discrepància sobre com interpretar el conveni"],a:0,no:["El convenio crea un órgano para esto: art. 21.","El conveni crea un òrgan per a això: art. 21."],ex:["Art. 21 del convenio.","Art. 21 del conveni."]},
+ {q:["La empresa quiere una modificación sustancial colectiva","L'empresa vol una modificació substancial col·lectiva"],a:4,no:["Antes de decidir, la empresa tiene que negociar.","Abans de decidir, l'empresa ha de negociar."],ex:["El periodo de consultas dura 15 días como máximo (art. 41.4 ET).","El període de consultes dura 15 dies com a màxim (art. 41.4 ET)."]},
+ {q:["Hay un conflicto colectivo en la plantilla","Hi ha un conflicte col·lectiu a la plantilla"],a:2,no:["Afecta a un grupo y se intenta resolver con mediación.","Afecta un grup i s'intenta resoldre amb mediació."],ex:["Art. 68 del convenio.","Art. 68 del conveni."]}]
+}];
+
+var S=load()||fresh(), view=null, sel=null, msg="";
+function fresh(){return{team:["","","",""],step:-1,hints:{},first:{},ans:{},ok:{},t0:0,t1:0}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function num(s){s=String(s||"").replace(/[\s€]/g,"");if(s.indexOf(",")>=0)s=s.replace(/\./g,"").replace(",",".");else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,"");return /^\d+(\.\d+)?$/.test(s)?+s:NaN}
+function norm(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,"")}
+function dec(n){return n.toFixed(2).replace(".",",")}
+function nh(){return Object.keys(S.hints).length}
+function pen(){return Math.min(1,nh()*.25)}
+function pts(i){return S.first[i]==null?0:S.first[i]*R[i].max}
+function mins(){return S.t0?Math.floor(((S.t1||Date.now())-S.t0)/60000):0}
+function h(tag,at,kids){var e=document.createElement(tag);for(var k in at||{}){var v=at[k];if(v==null||v===false)continue;if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else if(k==="html")e.innerHTML=v;else if(k==="value")e.value=v;else if(k==="checked")e.checked=v;else e.setAttribute(k,v===true?"":v)}
+ [].concat(kids==null?[]:kids).forEach(function(c){if(c!=null)e.appendChild(typeof c==="object"?c:document.createTextNode(c))});return e}
+function btn(t,f,c){return h("button",{type:"button","class":c||"btn",onclick:f},t)}
+function fb(k,t){return h("p",{"class":"fb "+k},t)}
+function docs(){return h("details",{"class":"card links noprint"},[h("summary",{},T(U.docs)),h("ul",{},LINKS.map(function(l){return h("li",{},h("a",{href:l[1],target:"_blank",rel:"noopener noreferrer"},T(l[0])+" ↗"))}))])}
+function top(){document.documentElement.lang=L?"ca":"es";document.getElementById("hd").textContent="A11UD5 · Escape room";["es","ca"].forEach(function(k,i){document.getElementById(k).setAttribute("aria-pressed",String(L===i))});
+ document.getElementById("st").textContent=S.step>=0?T(U.time)+": "+mins()+" min · "+T(U.hints)+": "+nh():""}
+function render(focus){top();var a=document.getElementById("app");a.innerHTML="";var k=S.step<0?intro():view!=null?room(view):S.step>4?end():hub();k.forEach(function(x){if(x)a.appendChild(x)});
+ if(focus){window.scrollTo(0,0);var t=a.querySelector("h1");if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}}
+function title(t){return h("h1",{},t)}
+
+function intro(){
+ var er=h("div",{"aria-live":"polite"});
+ return[title(T(U.title)),h("p",{"class":"story"},T(U.intro)),h("ul",{},T(U.rules).map(function(r){return h("li",{},r)})),
+ h("div",{"class":"card"},[h("h2",{},T(U.team)),h("div",{},S.team.map(function(n,i){return h("p",{},[h("label",{"for":"m"+i},T(U.member)+" "+(i+1)+(i?" "+T(U.opt):"")),h("input",{type:"text",id:"m"+i,value:n,autocomplete:"off",maxlength:80,oninput:function(){S.team[i]=this.value;save()}})])})),h("p",{},T(U.privacy)),er,
+ btn(T(U.start),function(){if(!S.team.some(function(n){return n.trim()})){er.innerHTML="";er.appendChild(fb("no",T(U.need)));return}S.step=0;S.t0=Date.now();save();render(true)})]),docs()]}
+
+function state(i){return i<S.step?"done":i===S.step?"now":"lock"}
+function lab(i){var s=state(i);return(i+1)+". "+T(R[i].name)+" · "+T(R[i].sub)+" ("+T(s==="done"?U.done:s==="now"?U.now:U.locked)+")"}
+function go(i){if(i<=S.step){view=i;sel=null;msg="";render(true)}}
+function hub(){return[title(T(U.hub)),h("p",{},T(U.hubp)),scene(),h("ol",{"class":"steps"},R.map(function(r,i){var s=state(i);return h("li",{},h("button",{type:"button","class":s,disabled:s==="lock",onclick:function(){go(i)}},lab(i)))})),docs()]}
+function scene(){
+ var box=[[42,150,150,300],[222,170,210,280],[458,210,170,240],[652,130,310,320],[990,110,170,340]];
+ var art=[
+ '<rect x="52" y="160" width="130" height="285" rx="5" fill="#2f7f86"/><path d="M117 160v285" stroke="#1f5a60" stroke-width="4"/><g stroke="#1f5a60" stroke-width="4"><path d="M68 185h34M68 198h34M68 211h34M132 185h34M132 198h34M132 211h34"/></g><rect x="103" y="300" width="7" height="34" rx="3" fill="#dfe8ee"/><rect x="124" y="300" width="7" height="34" rx="3" fill="#dfe8ee"/>',
+ '<path d="M236 190h182v12H236zM236 262h182v12H236z" fill="#8a6238"/><g><rect x="246" y="208" width="20" height="54" fill="#b4472f"/><rect x="268" y="214" width="16" height="48" fill="#e0a63a"/><rect x="286" y="206" width="22" height="56" fill="#33567f"/><rect x="310" y="216" width="16" height="46" fill="#5a8f7b"/><rect x="340" y="222" width="60" height="40" fill="#f6f2e7"/><path d="M348 232h44M348 241h44M348 250h30" stroke="#8a97a5" stroke-width="3"/></g><rect x="236" y="358" width="182" height="14" rx="3" fill="#a87947"/><path d="M250 372v75M404 372v75" stroke="#8a6238" stroke-width="11"/><path d="M290 352l60-6 4 12h-66z" fill="#fff" stroke="#8a97a5" stroke-width="2"/>',
+ '<rect x="468" y="358" width="150" height="14" rx="3" fill="#a87947"/><path d="M482 372v75M604 372v75" stroke="#8a6238" stroke-width="11"/><rect x="486" y="236" width="114" height="82" rx="7" fill="#22303f"/><rect x="494" y="244" width="98" height="66" fill="#d8ecf3"/><path d="M503 256h50M503 268h80M503 280h80M503 292h40" stroke="#33567f" stroke-width="4"/><path d="M535 318h16l5 32h-26z" fill="#4b5c6d"/><rect x="512" y="350" width="62" height="8" rx="3" fill="#22303f"/>',
+ '<path d="M668 236h278c-6 62-38 112-92 122H742c-44-12-68-58-74-122z" fill="#f4f7f9" stroke="#33567f" stroke-width="5"/><path d="M676 280h264" stroke="#b4472f" stroke-width="11"/><path d="M716 330c8 14 16 22 30 28h108c16-4 30-14 42-28z" fill="#33567f"/><path d="M764 236l18-58h92l22 58z" fill="#dfe8ee" stroke="#33567f" stroke-width="5"/><path d="M786 226l12-36h66l14 36z" fill="#7fb3c6"/><path d="M796 358l-12 88M722 344l-24 102M880 350l28 96" stroke="#d98a1f" stroke-width="11"/><path d="M684 446h44M766 446h40M888 446h42" stroke="#22303f" stroke-width="9"/>',
+ '<rect x="1002" y="122" width="146" height="323" fill="#8c3324"/><rect x="1014" y="134" width="122" height="311" fill="#b4472f"/><path d="M1014 212h122M1014 290h122M1014 368h122" stroke="#8c3324" stroke-width="5"/><circle cx="1120" cy="300" r="8" fill="#f3d28a"/><rect x="1026" y="82" width="98" height="30" rx="5" fill="#17663b"/><path d="M1046 97h50m-13-9l13 9-13 9" stroke="#fff" stroke-width="5" fill="none"/>'];
+ var s='<rect width="1200" height="520" fill="#dbe5ec"/><g stroke="#c3d1db" stroke-width="3">';
+ for(var x=20;x<1200;x+=40)s+='<path d="M'+x+' 60v390"/>';
+ s+='</g><rect width="1200" height="60" fill="#33475c"/><path d="M0 60L150 8 300 60 450 8 600 60 750 8 900 60 1050 8 1200 60" stroke="#6f8499" stroke-width="6" fill="none"/><rect x="470" y="84" width="150" height="92" fill="#8cc4dc" stroke="#33475c" stroke-width="6"/><path d="M473 146q18-11 36 0t36 0 36 0 36 0v27H473z" fill="#2f7f9c"/><path d="M545 84v92" stroke="#33475c" stroke-width="5"/><rect y="446" width="1200" height="74" fill="#8f9ba6"/><path d="M0 482h1200" stroke="#f3b63f" stroke-width="9" stroke-dasharray="46 26"/>';
+ R.forEach(function(r,i){var b=box[i],st=state(i),cx=b[0]+b[2]/2;
+  s+='<g class="z '+st+(st==="lock"?"":" open")+'" data-i="'+i+'"'+(st==="lock"?' aria-disabled="true"':' tabindex="0"')+' role="button" aria-label="'+lab(i).replace(/"/g,"&quot;")+'"><rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" fill="transparent"/>'+art[i]+'<rect class="halo" x="'+(b[0]-4)+'" y="'+(b[1]-4)+'" width="'+(b[2]+8)+'" height="'+(b[3]+8)+'" rx="14"/></g>'
+  +'<g pointer-events="none"><circle cx="'+cx+'" cy="'+(b[1]+b[3]+26)+'" r="25" fill="'+(st==="done"?"#17663b":st==="now"?"#f3b63f":"#4a5a6b")+'" stroke="#fff" stroke-width="4"/><text x="'+cx+'" y="'+(b[1]+b[3]+35)+'" text-anchor="middle" font-size="26" font-weight="700" fill="'+(st==="now"?"#1c2a3a":"#fff")+'">'+(st==="done"?"✓":i+1)+'</text></g>'});
+ var w=h("div",{html:'<svg class="scene" viewBox="0 0 1200 520" role="group" aria-label="'+T(U.hub)+'">'+s+"</svg>"});
+ w.querySelectorAll(".z.open").forEach(function(g){var i=+g.getAttribute("data-i");g.addEventListener("click",function(){go(i)});g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(i)}})});
+ return w}
+
+function A(i){return S.ans[i]||(S.ans[i]={})}
+function room(i){var r=R[i],solved=!!S.ok[i],live=h("div",{"aria-live":"polite"},msg?fb(solved?"ok":"no",msg):null);
+ var hs=r.hints.map(function(x,j){var id=i+"-"+j;return S.hints[id]?fb("tip",T(U.hintT)+(r.hints.length>1?" "+(j+1):"")+": "+T(x)):solved?null:btn(T(U.hint)+(r.hints.length>1?" · "+(j+1):""),function(){S.hints[id]=1;save();render()},"btn hint")});
+ return[h("div",{"class":"row"},btn("← "+T(U.back),function(){view=null;render(true)},"btn alt")),title((i+1)+". "+T(r.name)+": "+T(r.sub)),h("p",{"class":"story"},T(r.story)),
+ h("div",{"class":"card"},i===0?sorter(r,i):i===2?slip(r,i):quiz(r,i)),live,
+ solved?null:h("div",{"class":"row"},btn(T(U.check),function(){check(i)})),h("div",{"class":"row"},hs),solved?lock(r,i):null,docs()]}
+function mark(i,k){var c=A(i).chk;return c&&c[k]!=null?c[k]:null}
+function sorter(r,i){var a=A(i),solved=!!S.ok[i];
+ function put(k,c){a[k]=c;msg="";if(a.chk)delete a.chk[k];sel=null;save();render()}
+ function chip(k){var m=mark(i,k);return h("button",{type:"button","class":"chip"+(m===true?" ok":m===false?" no":""),draggable:solved?null:"true","aria-pressed":String(sel===k),disabled:solved,ondragstart:function(e){e.dataTransfer.setData("text/plain",String(k))},onclick:function(e){e.stopPropagation();sel=sel===k?null:k;render()}},(m===true?"✓ ":m===false?"✗ ":"")+T(r.cards[k][0]))}
+ var ids=r.cards.map(function(_,k){return k});
+ return[h("h2",{},T(U.tray)),h("div",{"class":"tray"},ids.filter(function(k){return a[k]==null}).map(chip)),
+ h("div",{"class":"zones"},r.cols.map(function(c,j){var drop=function(){if(sel!=null)put(sel,j)};
+  return h("div",{"class":"zone"+(sel!=null?" aim":""),onclick:drop,ondragover:function(e){e.preventDefault()},ondrop:function(e){e.preventDefault();var d=e.dataTransfer.getData("text/plain");if(/^\d$/.test(d)&&!solved)put(+d,j)}},[h("button",{type:"button","class":"zh",disabled:solved,onclick:function(e){e.stopPropagation();drop()}},T(c))].concat(ids.filter(function(k){return a[k]===j}).map(chip)))}))]}
+function slip(r,i){var a=A(i),solved=!!S.ok[i];a.z=a.z||"";
+ return[h("div",{"class":"slip"},[h("h3",{},["Borrador de nómina · Laia · Taller náutico de Maó","Esborrany de nòmina · Laia · Taller nàutic de Maó"][L])].concat(r.lines.map(function(l){var on=a.z.indexOf(l[0])>=0;return h("button",{type:"button",disabled:solved,"aria-pressed":String(on),onclick:function(){a.z=on?a.z.replace(l[0],""):a.z+l[0];msg="";save();render()}},[h("span",{"class":"l"},l[0]),h("span",{},T(l[1])),h("span",{"class":"v"},T(l[2]))])}))),
+ solved?h("div",{},r.ex.map(function(x){return fb("ok",T(x))})):null]}
+function quiz(r,i){var a=A(i),solved=!!S.ok[i];
+ function set(k,v){a[k]=v;if(a.chk)delete a.chk[k];save()}
+ return r.qs.map(function(q,k){var m=mark(i,k),id="q"+i+"-"+k,box,off=solved||m===true;
+  if(q.n!=null)box=[h("label",{"for":id},T(q.q)),h("input",{type:"text",id:id,"class":"num",inputmode:"decimal",autocomplete:"off",value:a[k]||"",disabled:off,oninput:function(){set(k,this.value)}})];
+  else if(r.res)box=[h("label",{"for":id},T(q.q)),h("select",{id:id,disabled:off,onchange:function(){set(k,this.value===""?null:+this.value)}},[h("option",{value:""},T(U.choose))].concat(r.res.map(function(x,j){var o=h("option",{value:j},T(x));o.selected=a[k]===j;return o})))];
+  else box=[h("fieldset",{disabled:off},[h("legend",{},T(q.q))].concat(q.o.map(function(o,j){return h("label",{"class":"opt"},[h("input",{type:"radio",name:id,checked:a[k]===j,onchange:function(){set(k,j)}}),h("span",{},(r.letters?"ABC"[j]+". ":"")+T(o))])})))];
+  return h("div",{"class":"q"},box.concat(m===true?fb("ok","✓ "+T(q.ex)):m===false?fb("no","✗ "+T(q.no)):null))})}
+function check(i){var r=R[i],a=A(i),res=[],good;
+ if(i===2){if(!a.z){msg=T(U.incom);return render()}var z=a.z.split("").sort().join(""),hit=0,bad=0;z.split("").forEach(function(c){r.bad.indexOf(c)>=0?hit++:bad++});good=z===r.bad;if(S.first[i]==null)S.first[i]=Math.max(0,hit-bad)/3;msg=good?T(U.solved):T(r.no)}
+ else{var n=(r.cards||r.qs).length;for(var k=0;k<n;k++){var v=a[k];if(v==null||v===""){msg=T(U.incom);return render()}res.push(r.cards?v===r.cards[k][1]:r.qs[k].n!=null?Math.abs(num(v)-r.qs[k].n)<.005:v===r.qs[k].a)}
+  a.chk=res;var c=res.filter(Boolean).length;good=c===n;if(S.first[i]==null)S.first[i]=c/n;msg=good?T(U.solved):T(U.partial)}
+ if(good)S.ok[i]=1;save();render()}
+function lock(r,i){if(i<S.step)return null;var er=h("div",{"aria-live":"polite"});
+ function open(){if(norm(inp.value)===r.code){S.step=i+1;if(i===4)S.t1=Date.now();view=null;save();render(true)}else{er.innerHTML="";er.appendChild(fb("no",T(U.codeNo)))}}
+ var inp=h("input",{type:"text",id:"code",autocomplete:"off",onkeydown:function(e){if(e.key==="Enter")open()}});
+ return h("div",{"class":"card code"},[h("h2",{style:"margin-top:0"},T(U.codeT)),h("p",{},T(r.rule)),h("label",{"for":"code"},T(U.codeL)),h("div",{"class":"row"},[inp,btn(T(U.openB),open)]),er])}
+function end(){var tot=0;R.forEach(function(_,i){tot+=pts(i)});var fin=Math.max(0,tot-pen());
+ return[title(T(U.end)),h("p",{"class":"noprint"},T(U.endp)),h("div",{"class":"card"},[h("p",{},[h("b",{},"A11UD5 · IPO I · TMV26A"),h("br"),S.team.filter(function(n){return n.trim()}).join(" · "),h("br"),T(U.date)+": "+new Date(S.t1).toLocaleString(L?"ca-ES":"es-ES",{dateStyle:"long",timeStyle:"short"})+" · "+T(U.time)+": "+mins()+" min"]),h("p",{},T(U.total)),h("p",{"class":"mark"},dec(fin)+" / 10"),
+ h("table",{},[h("tr",{},[U.score,U.crit,U.pts].map(function(x){return h("th",{scope:"col"},T(x))}))].concat(R.map(function(r,i){return h("tr",{},[h("td",{},(i+1)+". "+T(r.sub)),h("td",{},r.ce),h("td",{},dec(pts(i))+" / "+r.max)])}),h("tr",{},[h("td",{},T(U.hints)+": "+nh()),h("td",{},""),h("td",{},"−"+dec(pen()))])))]),
+ h("div",{"class":"row noprint"},[btn(T(U.print),function(){window.print()}),btn(T(U.again),function(){if(confirm(T(U.sure))){S=fresh();view=null;save();render(true)}},"btn alt")])]}
+
+document.getElementById("es").onclick=function(){L=0;msg="";render()};
+document.getElementById("ca").onclick=function(){L=1;msg="";render()};
+setInterval(function(){if(S.step>=0&&S.step<5)top()},20000);
+// Autocomprobación: sin salida si todo es correcto.
+console.assert(num("25.727,15 €")===25727.15&&num("1.770")===1770&&num("1770")===1770&&num("25727.15")===25727.15&&isNaN(num("abc")),"num()");
+console.assert(R.reduce(function(s,r){return s+r.max},0)===10,"los puntos suman 10");
+console.assert(R[3].qs.map(function(q){return"ABC"[q.a]}).join("")===R[3].code&&R[2].code==="3"+R[2].bad,"códigos");
+console.assert(R.every(function(r){return(r.qs||[]).every(function(q){return!q.o||!r.letters||[0,1].every(function(l){return q.o.some(function(o,j){return j!==q.a&&o[l].length>=q.o[q.a][l].length})})})}),"la correcta no es la más larga");
+window.__R=R;
+render();
+})();
+</script>
+</body>
+</html>
