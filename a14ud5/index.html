@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A14UD5 · Coevaluación</title>
+<style>
+:root{--navy:#1f3450;--ink:#1c2a3a;--ink2:#4a5a6b;--bg:#eef2f6;--line:#cdd7e0;--mint:#d5ebe6;--ok:#17663b;--okb:#e2f3e8;--no:#a3261b;--nob:#fceae8;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #d9700a;outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header b{margin-right:auto}
+header button{background:none;border:1px solid #8fa3ba;color:#fff;border-radius:8px;padding:5px 12px;min-height:36px}
+header button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;line-height:1.2;margin:.2em 0 .5em}h2{font-size:1.2rem;margin:0 0 .5em}
+p{margin:.5em 0;max-width:70ch}.hint{color:var(--ink2);font-size:.95rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{font-weight:700;display:block}
+input[type=text],input[type=email],select{border:2px solid #7d8fa1;border-radius:10px;padding:9px 12px;background:#fff;min-height:44px;width:100%;font-weight:400}
+[aria-invalid=true]{border-color:var(--no)!important}
+fieldset{border:0;border-top:1px solid var(--line);padding:12px 0;margin:12px 0 0;min-width:0}legend{font-weight:700;padding:0;float:left;width:100%;margin-bottom:6px}
+.opts{clear:both;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opt{display:flex;gap:8px;align-items:flex-start;border:2px solid var(--line);border-radius:10px;padding:9px;cursor:pointer;line-height:1.35}
+.opt:has(input:checked){border-color:var(--navy);background:#e8eef5}
+.opt input{margin-top:.25em;accent-color:var(--navy);flex:none}.opt b{display:block}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:700;min-height:44px}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn[disabled]{background:#e6ebf0;color:#5c6b7a;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}
+.msg:empty{display:none}.msg{padding:8px 12px;border-radius:8px;margin:12px 0 0;background:var(--okb);color:var(--ok)}.msg.no{background:var(--nob);color:var(--no)}
+.saved{list-style:none;padding:0;margin:0}.saved li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.saved span{margin-right:auto}
+@media(max-width:760px){.two,.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><b>A14UD5</b><button type="button" id="es" lang="es">Castellano</button><button type="button" id="ca" lang="ca">Català</button></header>
+<main id="app"></main>
+<script>
+(function(){
+"use strict";
+var KEY="a14ud5-coeval-v1",GROUPS=7,PTS=[2,1.5,1,0.5];
+var ENDPOINT="https://script.google.com/macros/s/AKfycbwh1q4Nt0uWH5TN598gA4HMXd-HAYCzASuf1cGj03KvX9c2RKdjVNRse7lP_cmOiKI/exec";
+var R=[[["Criterio", "Criteri"], ["Excelente (2)", "Excel·lent (2)"], ["Adecuado (1,5)", "Adequat (1,5)"], ["Básico (1)", "Bàsic (1)"], ["Inicial (0,5)", "Inicial (0,5)"]], [["Forma de trabajo", "Forma de treball"], ["La define bien y explica en qué se diferencia de otra parecida", "La defineix bé i explica en què es diferencia d'una altra de semblant"], ["La define bien, con sus rasgos principales", "La defineix bé, amb els trets principals"], ["La define de forma incompleta", "La defineix de manera incompleta"], ["La confunde con otra forma de trabajo", "La confon amb una altra forma de treball"]], [["Ejemplo náutico", "Exemple nàutic"], ["Caso realista, con una ventaja y un inconveniente para la plantilla y para la empresa", "Cas realista, amb un avantatge i un inconvenient per a la plantilla i per a l'empresa"], ["Caso realista, con alguna ventaja o algún inconveniente", "Cas realista, amb algun avantatge o algun inconvenient"], ["Caso náutico poco desarrollado", "Cas nàutic poc desenvolupat"], ["El ejemplo no es náutico o no encaja con la forma elegida", "L'exemple no és nàutic o no encaixa amb la forma triada"]], [["Norma y fuente oficial", "Norma i font oficial"], ["Cita la norma y la aplica al ejemplo, con enlace a la fuente oficial", "Cita la norma i l'aplica a l'exemple, amb enllaç a la font oficial"], ["Cita la norma y la fuente oficial, sin aplicarlas al ejemplo", "Cita la norma i la font oficial, sense aplicar-les a l'exemple"], ["Da una fuente oficial, pero no dice qué norma se aplica", "Dona una font oficial, però no diu quina norma s'aplica"], ["No da ninguna fuente oficial", "No dona cap font oficial"]], [["Presentación en Gamma", "Presentació amb Gamma"], ["Clara y visual, con poco texto y sin errores", "Clara i visual, amb poc text i sense errors"], ["Clara, con algún exceso de texto o algún error", "Clara, amb algun excés de text o algun error"], ["Se entiende con dificultad por el exceso de texto o el desorden", "S'entén amb dificultat per l'excés de text o el desordre"], ["Incompleta o sin relación con lo que se explica", "Incompleta o sense relació amb el que s'explica"]], [["Exposición oral en grupo", "Exposició oral en grup"], ["Hablan los tres sin leer y se ajustan a los 5 minutos", "Parlen tots tres sense llegir i s'ajusten als 5 minuts"], ["Hablan los tres, con alguna lectura o un pequeño desajuste de tiempo", "Parlen tots tres, amb alguna lectura o un petit desajust de temps"], ["Leen casi todo o el reparto es desigual", "Llegeixen gairebé tot o el repartiment és desigual"], ["Solo expone una persona", "Només exposa una persona"]]];
+var L=/[?&]lang=ca\b/.test(location.search)?1:0;
+var U={
+ title:["Coevaluación de las exposiciones","Coavaluació de les exposicions"],
+ intro:["Valora la exposición de cada grupo, excepto la del tuyo. Guarda una valoración por grupo y, al final, envíalas todas juntas.","Valora l'exposició de cada grup, excepte la del teu. Desa una valoració per grup i, al final, envia-les totes juntes."],
+ priv:["Tu nombre, tu correo y tus valoraciones se guardan en este dispositivo y solo se envían al docente.","El teu nom, el teu correu i les teves valoracions es desen en aquest dispositiu i només s'envien al docent."],
+ you:["1. Quién evalúa","1. Qui avalua"],name:["Nombre y apellidos","Nom i llinatges"],mail:["Correo electrónico","Correu electrònic"],own:["Tu grupo","El teu grup"],
+ val:["2. Grupo que evalúas","2. Grup que avalues"],grp:["Grupo evaluado","Grup avaluat"],mem:["Nombre de algún integrante del grupo evaluado","Nom d'algun integrant del grup avaluat"],
+ pick:["Elige un grupo","Tria un grup"],g:["Grupo","Grup"],pts:["puntos","punts"],total:["Total","Total"],
+ save:["Guardar valoración","Desa la valoració"],list:["3. Valoraciones guardadas","3. Valoracions desades"],none:["Aún no has guardado ninguna.","Encara no n'has desat cap."],
+ edit:["Cambiar","Canvia"],send:["Enviar al docente","Envia al docent"],copy:["Copiar el texto","Copia el text"],wipe:["Borrar mis datos de este dispositivo","Esborra les meves dades d'aquest dispositiu"],
+ sendH:["Se abre una pestaña nueva que confirma el envío. Necesitas tener abierta la sesión de Google con la cuenta del centro. Si no se envía, copia el texto y mándaselo al docente.","S'obre una pestanya nova que confirma l'enviament. Necessites tenir oberta la sessió de Google amb el compte del centre. Si no s'envia, copia el text i fes-l'hi arribar al docent."],
+ eYou:["Completa tu nombre, un correo válido y tu grupo.","Completa el teu nom, un correu vàlid i el teu grup."],eGrp:["Elige el grupo que evalúas y escribe el nombre de un integrante.","Tria el grup que avalues i escriu el nom d'un integrant."],eOwn:["No puedes evaluar a tu propio grupo.","No pots avaluar el teu propi grup."],eCri:["Marca un nivel en los cinco criterios.","Marca un nivell en els cinc criteris."],
+ okSave:["Valoración guardada.","Valoració desada."],okSend:["Comprueba la confirmación en la pestaña nueva.","Comprova la confirmació a la pestanya nova."],okCopy:["Texto copiado.","Text copiat."],noCopy:["No se ha podido copiar.","No s'ha pogut copiar."],
+ part:["Te faltan {n} grupos por valorar. ¿Quieres enviar solo las valoraciones guardadas?","Et falten {n} grups per valorar. Vols enviar només les valoracions desades?"],sure:["Se borrarán tus datos y tus valoraciones de este dispositivo. ¿Continuar?","S'esborraran les teves dades i les teves valoracions d'aquest dispositiu. Vols continuar?"]};
+function t(k){return U[k][L]}
+function empty(){return{name:"",mail:"",own:"",v:{}}}
+var S=empty();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+var D={g:"",m:"",c:[]};
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function el(tag,a){var e=document.createElement(tag);for(var k in a||{}){if(k.slice(0,2)==="on")e[k]=a[k];else if(a[k]!=null&&a[k]!==false)e.setAttribute(k,a[k]===true?"":a[k])}
+ for(var i=2;i<arguments.length;i++)if(arguments[i]!=null)e.append(arguments[i]);return e}
+function num(n){return String(n).replace(".",",")}
+function sum(c){return c.reduce(function(s,i){return s+PTS[i]},0)}
+function mailOK(){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.mail.trim())}
+function youOK(){return S.name.trim()&&mailOK()&&S.own}
+function say(id,txt,bad){var m=document.getElementById(id);m.className="msg"+(bad?" no":"");m.textContent=txt}
+function field(id,k,type,val,set){return el("label",{class:"f",for:id},t(k),el("input",{id:id,type:type,value:val,maxlength:120,autocomplete:"off",oninput:function(){this.removeAttribute("aria-invalid");set(this.value)}}))}
+function groups(id,k,val,set){var s=el("select",{id:id,onchange:function(){this.removeAttribute("aria-invalid");set(this.value)}},el("option",{value:""},t("pick")));
+ for(var i=1;i<=GROUPS;i++)s.append(el("option",{value:i,selected:String(i)===val},t("g")+" "+i));return el("label",{class:"f",for:id},t(k),s)}
+function bad(ids){ids.forEach(function(i){document.getElementById(i).setAttribute("aria-invalid","true")});document.getElementById(ids[0]).focus()}
+function checkYou(box){if(youOK()){if(!S.v[S.own])return true;say(box,t("eOwn"),1);bad(["own"]);return false}
+ say(box,t("eYou"),1);bad([!S.name.trim()&&"name",!mailOK()&&"mail",!S.own&&"own"].filter(Boolean));return false}
+function total(){var n=D.c.filter(function(x){return x!=null}).length;document.getElementById("tot").textContent=t("total")+": "+(n===R.length-1?num(sum(D.c)):"–")+" / 10"}
+function saveVal(){
+ if(!checkYou("m1"))return;
+ if(!D.g||!D.m.trim()){say("m1",t("eGrp"),1);bad([!D.g&&"grp",!D.m.trim()&&"mem"].filter(Boolean));return}
+ if(D.g===S.own){say("m1",t("eOwn"),1);bad(["grp"]);return}
+ for(var i=0;i<R.length-1;i++)if(D.c[i]==null){say("m1",t("eCri"),1);document.querySelector("input[name=c"+i+"]").focus();return}
+ S.v[D.g]={m:D.m.trim(),c:D.c.slice()};store();D={g:"",m:"",c:[]};draw();say("m1",t("okSave"));document.getElementById("grp").focus()}
+function text(){
+ var ks=Object.keys(S.v).sort(),o=["COEVALUACIÓN A14UD5 · TMV26A","Evalúa: "+S.name.trim(),"Correo: "+S.mail.trim(),"Grupo de quien evalúa: "+S.own,""];
+ ks.forEach(function(g){var v=S.v[g];o.push("GRUPO "+g+" (integrante: "+v.m+") · "+num(sum(v.c))+" / 10");v.c.forEach(function(x,i){o.push("  "+R[i+1][0][0]+": "+num(PTS[x]))});o.push("")});
+ var q=function(s){return String(s).trim().replace(/[;\r\n]+/g," ").replace(/^[=+\-@]+/,"")};
+ o.push("Para pegar en una hoja de cálculo (separado por punto y coma):");
+ o.push(["Evalúa","Correo","Su grupo","Grupo evaluado","Integrante"].concat(R.slice(1).map(function(r){return r[0][0]}),"Total").join(";"));
+ ks.forEach(function(g){var v=S.v[g];o.push([q(S.name),q(S.mail),S.own,g,q(v.m)].concat(v.c.map(function(x){return num(PTS[x])}),num(sum(v.c))).join(";"))});
+ return o.join("\n")}
+function send(){
+ if(!checkYou("m2"))return;
+ var left=GROUPS-1-Object.keys(S.v).length;if(left>0&&!confirm(t("part").replace("{n}",left)))return;
+ var f=el("form",{method:"POST",action:ENDPOINT,target:"_blank",hidden:true},el("input",{type:"hidden",name:"payload",value:JSON.stringify({key:"",course:"IPO1_UD5",subject:"A14UD5 Coevaluación · "+S.name.trim()+" (Grupo "+S.own+")",name:S.name.trim(),group:"Grupo "+S.own,scope:"A14UD5 Coevaluación",lang:L?"ca":"es",text:text()})}));
+ document.body.append(f);f.submit();f.remove();say("m2",t("okSend"))}
+function copy(){if(!checkYou("m2"))return;navigator.clipboard.writeText(text()).then(function(){say("m2",t("okCopy"))},function(){say("m2",t("noCopy"),1)})}
+function draw(){
+ document.documentElement.lang=L?"ca":"es";document.title="A14UD5 · "+t("title");
+ ["es","ca"].forEach(function(id,i){var b=document.getElementById(id);b.setAttribute("aria-pressed",String(L===i));b.onclick=function(){L=i;draw()}});
+ var A=document.getElementById("app");A.textContent="";
+ A.append(el("h1",null,t("title")),el("p",null,t("intro")),el("p",{class:"hint"},t("priv")));
+ A.append(el("section",{class:"card"},el("h2",null,t("you")),el("div",{class:"two"},field("name","name","text",S.name,function(v){S.name=v;store()}),field("mail","mail","email",S.mail,function(v){S.mail=v;store()}),groups("own","own",S.own,function(v){S.own=v;store()}))));
+ var c=el("section",{class:"card"},el("h2",null,t("val")),el("div",{class:"two"},groups("grp","grp",D.g,function(v){D.g=v}),field("mem","mem","text",D.m,function(v){D.m=v})));
+ R.slice(1).forEach(function(r,i){var o=el("div",{class:"opts"});
+  PTS.forEach(function(p,j){o.append(el("label",{class:"opt"},el("input",{type:"radio",name:"c"+i,value:j,checked:D.c[i]===j,onchange:function(){D.c[i]=j;total()}}),el("span",null,el("b",null,R[0][j+1][L]),r[j+1][L])))});
+  c.append(el("fieldset",null,el("legend",null,r[0][L]),o))});
+ c.append(el("div",{class:"row"},el("button",{type:"button",class:"btn",onclick:saveVal},t("save")),el("b",{id:"tot","aria-live":"polite"})),el("p",{id:"m1",class:"msg",role:"status"}));A.append(c);
+ var ks=Object.keys(S.v).sort(),u=el("ul",{class:"saved"});
+ ks.forEach(function(g){var v=S.v[g];u.append(el("li",null,el("span",null,el("b",null,t("g")+" "+g)," · "+v.m+" · "+num(sum(v.c))+" / 10"),el("button",{type:"button",class:"btn alt","aria-label":t("edit")+" "+t("g")+" "+g,onclick:function(){D={g:g,m:v.m,c:v.c.slice()};draw();document.getElementById("grp").focus()}},t("edit"))))});
+ A.append(el("section",{class:"card"},el("h2",null,t("list")+" ("+ks.length+" / "+(GROUPS-1)+")"),ks.length?u:el("p",null,t("none")),
+  el("div",{class:"row"},el("button",{type:"button",class:"btn",disabled:!ks.length,onclick:send},t("send")),el("button",{type:"button",class:"btn alt",disabled:!ks.length,onclick:copy},t("copy"))),el("p",{id:"m2",class:"msg",role:"status"}),el("p",{class:"hint"},t("sendH")),
+  el("div",{class:"row"},el("button",{type:"button",class:"btn alt",onclick:function(){if(confirm(t("sure"))){S=empty();D={g:"",m:"",c:[]};try{localStorage.removeItem(KEY)}catch(e){}draw()}}},t("wipe")))));
+ total()}
+draw();
+})();
+</script>
+</body>
+</html>
