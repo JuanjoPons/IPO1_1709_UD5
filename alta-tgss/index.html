@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de procesos: tu móvil en la Seguridad Social</title>
+<style>
+:root{--navy:#1f3450;--ink:#1c2a3a;--ink2:#44566a;--sea:#eef5f7;--c:#1b6e80}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;color:var(--ink);background:var(--sea);font:16px/1.4 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto}
+body.no{--c:#9a4a12}
+:focus-visible{outline:3px solid #c25a00;outline-offset:3px}
+h1{font-size:1.15rem;margin:0 0 12px;text-align:center;color:var(--navy);line-height:1.25}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:0 auto}
+.sw button{font:inherit;font-weight:700;color:var(--b);background:#fff;border:3px solid var(--b);border-radius:14px;padding:8px 12px;min-height:58px;cursor:pointer;line-height:1.2}
+.sw button small{display:block;font-weight:400;font-size:.85rem}
+.sw button[aria-pressed=true]{background:var(--b);color:#fff}
+#si{--b:#1b6e80}#no{--b:#9a4a12}
+ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:46px 50px}
+li{position:relative;background:#fff;border:3px solid var(--c);border-radius:16px;padding:12px 12px 14px;box-shadow:0 5px 12px #1f345022}
+li:nth-child(4){grid-area:2/3}li:nth-child(5){grid-area:2/2}li:nth-child(6){grid-area:2/1}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:1rem;margin:0;line-height:1.2}
+p{margin:0;font-size:.94rem}
+li:last-child{background:#e3f3e6;border-color:#25713a}
+li:last-child .ic{background:#25713a}
+li:not(:last-child)::after{content:"➜";position:absolute;color:var(--c);font-size:2rem;line-height:1;width:32px;text-align:center}
+li:nth-child(-n+2)::after{right:-43px;top:50%;transform:translateY(-50%)}
+li:nth-child(3)::after{left:50%;bottom:-40px;transform:translateX(-50%) rotate(90deg)}
+li:nth-child(n+4):not(:last-child)::after{left:-43px;top:50%;transform:translateY(-50%) rotate(180deg)}
+.end{margin:22px auto 0;text-align:center;font-size:.95rem}
+.end a{display:inline-block;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;text-decoration:none}
+@media(max-width:699px){
+ body{padding:12px}ol{display:block;margin-top:16px}li{margin-bottom:30px;padding:9px 11px}
+ li:not(:last-child)::after{inset:auto auto -29px 50%!important;transform:translateX(-50%) rotate(90deg)!important;font-size:1.6rem}
+ .ic{width:34px;height:34px}.ic svg{width:20px;height:20px}.end{margin-top:0}
+}
+@media(prefers-reduced-motion:no-preference){li{animation:a .35s both;animation-delay:calc(var(--i)*70ms)}@keyframes a{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<main>
+<h1 id="q"></h1>
+<div class="sw" role="group" aria-labelledby="q"><button type="button" id="si"></button><button type="button" id="no"></button></div>
+<ol id="map" aria-live="polite"></ol>
+<p class="end"><a target="_blank" rel="noopener" href="https://portal.seg-social.gob.es/wps/portal/importass/importass/Categorias/Datos+personales"></a></p>
+</main>
+<script>
+(function(){
+var L=/[?&]lang=ca/.test(location.search)?1:0;
+var I={web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c1-2 5-2 6 0M15 10h3M15 14h3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-7 15-7 16 0"/>',tel:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',save:'<path d="M5 12l5 5L20 7"/>',form:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',cam:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>',send:'<path d="M21 3L3 11l7 3 3 7z"/>',look:'<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
+var T={title:["Mapa de procesos: tu móvil en la Seguridad Social","Mapa de processos: el teu mòbil a la Seguretat Social"],
+q:["¿Tienes certificado digital, DNIe o Cl@ve?","Tens certificat digital, DNIe o Cl@ve?"],
+si:["Con certificado","Amb certificat"],si2:["El alta es inmediata","L'alta és immediata"],
+no:["Sin certificado","Sense certificat"],no2:["Envías una solicitud","Envies una sol·licitud"],
+go:["Abrir Import@ss: Datos personales","Obrir Import@ss: Dades personals"]};
+var P={si:[
+["web",["1. Entra","1. Entra"],["En tu Área Personal de Import@ss, o en «Comunicación de teléfono y correo electrónico» de la Sede Electrónica.","A la teva Àrea Personal d'Import@ss, o a «Comunicació de telèfon i correu electrònic» de la Seu Electrònica."]],
+["id",["2. Identifícate","2. Identifica't"],["Con tu certificado digital, DNIe o Cl@ve.","Amb el teu certificat digital, DNIe o Cl@ve."]],
+["user",["3. Abre tus datos","3. Obre les teves dades"],["Accede al apartado «Datos personales» o de contacto.","Accedeix a l'apartat «Dades personals» o de contacte."]],
+["tel",["4. Escribe tu móvil","4. Escriu el teu mòbil"],["Marca también la casilla que autoriza las comunicaciones informativas por SMS.","Marca també la casella que autoritza les comunicacions informatives per SMS."]],
+["save",["5. Confirma","5. Confirma"],["Revisa el número y guarda los cambios.","Revisa el número i desa els canvis."]],
+["tel",["Móvil registrado","Mòbil registrat"],["El alta del número es inmediata.","L'alta del número és immediata."]]],
+no:[
+["web",["1. Entra","1. Entra"],["En «Datos personales» de Import@ss, e indica que no tienes identificación digital. También puedes enviar una solicitud en la Sede Electrónica.","A «Dades personals» d'Import@ss, i indica que no tens identificació digital. També pots enviar una sol·licitud a la Seu Electrònica."]],
+["form",["2. Rellena el formulario","2. Emplena el formulari"],["Datos personales, Número de la Seguridad Social (NUSS) y nuevo móvil.","Dades personals, Número de la Seguretat Social (NUSS) i nou mòbil."]],
+["cam",["3. Adjunta tu documento","3. Adjunta el teu document"],["DNI o NIE por las dos caras y un selfi con el documento junto a tu cara, según lo que pida la web.","DNI o NIE per les dues cares i una selfie amb el document al costat de la cara, segons el que demani la web."]],
+["send",["4. Envía la solicitud","4. Envia la sol·licitud"],["Comprueba antes que el correo y el móvil están bien escritos.","Comprova abans que el correu i el mòbil estan ben escrits."]],
+["look",["5. La revisan","5. La revisen"],["Un funcionario comprueba la documentación. A veces hace una llamada breve.","Un funcionari comprova la documentació. De vegades fa una trucada breu."]],
+["mail",["Móvil registrado","Mòbil registrat"],["Te lo confirman por correo electrónico en unos días.","T'ho confirmen per correu electrònic en uns dies."]]]};
+var $=function(i){return document.getElementById(i)};
+document.documentElement.lang=L?"ca":"es";document.title=T.title[L];$("q").textContent=T.q[L];document.querySelector(".end a").textContent=T.go[L];
+["si","no"].forEach(function(k){$(k).innerHTML=T[k][L]+"<small>"+T[k+2][L]+"</small>";$(k).onclick=function(){draw(k)}});
+function draw(k){document.body.className=k;["si","no"].forEach(function(x){$(x).setAttribute("aria-pressed",x===k)});
+ $("map").innerHTML=P[k].map(function(s,i){return '<li style="--i:'+i+'"><div class="top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[s[0]]+'</svg></span><h2>'+s[1][L]+'</h2></div><p>'+s[2][L]+'</p></li>'}).join("")}
+draw("si");
+})();
+</script>
+</body>
+</html>
