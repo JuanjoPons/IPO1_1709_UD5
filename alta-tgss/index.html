@@ -33,7 +33,10 @@ li:nth-child(3)::after{left:50%;bottom:-40px;transform:translateX(-50%) rotate(9
 li:nth-child(n+4):not(:last-child)::after{left:-43px;top:50%;transform:translateY(-50%) rotate(180deg)}
 .end{margin:22px auto 0;text-align:center;font-size:.95rem}
 .end a{display:inline-block;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;text-decoration:none}
-@media(max-width:699px){
+@media(max-width:820px){ol{gap:40px 30px}li{padding:10px}li:not(:last-child)::after{font-size:1.5rem;width:24px}
+ li:nth-child(-n+2)::after{right:-30px}li:nth-child(3)::after{bottom:-33px}li:nth-child(n+4):not(:last-child)::after{left:-30px}
+ .top{gap:7px}.ic{width:34px;height:34px}.ic svg{width:20px;height:20px}h2{font-size:.95rem}p{font-size:.9rem}}
+@media(max-width:539px){
  body{padding:12px}ol{display:block;margin-top:16px}li{margin-bottom:30px;padding:9px 11px}
  li:not(:last-child)::after{inset:auto auto -29px 50%!important;transform:translateX(-50%) rotate(90deg)!important;font-size:1.6rem}
  .ic{width:34px;height:34px}.ic svg{width:20px;height:20px}.end{margin-top:0}
