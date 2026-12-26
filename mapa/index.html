@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa mental de la UD5</title>
+<style>
+:root{--navy:#1f3450;--ink:#1c2a3a;--ink2:#44566a;--sea:#dfecef;--line:#b9cfd6;--brass:#f3b63f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.4 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;background:var(--sea) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='420' fill='none' stroke='%23c3dade' stroke-width='1.5'%3E%3Cpath d='M0 90c87-70 173 70 260 0s173 70 260 0M0 130c87-70 173 70 260 0s173 70 260 0M0 180c87-70 173 70 260 0s173 70 260 0M0 300c87-70 173 70 260 0s173 70 260 0M0 345c87-70 173 70 260 0s173 70 260 0'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #c25a00;outline-offset:3px}
+header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header h1{font-size:1.1rem;margin:0 auto 0 0}
+header button{background:none;border:1px solid #8fa3ba;color:#fff;border-radius:8px;padding:5px 12px;min-height:38px}
+header button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
+main{max-width:1160px;margin:0 auto;padding:14px 16px 24px}
+.tip{margin:0 0 10px;color:var(--ink2);min-height:1.4em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.bar button{background:#fff;border:2px solid var(--navy);color:var(--navy);font-weight:700;border-radius:10px;padding:6px 14px;min-height:44px}
+.bar .sp{margin-left:auto}
+.map{position:relative}
+.ropes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:none;stroke-linecap:round}
+.ropes .r{stroke-width:9}.ropes .t{stroke-width:2.5;stroke:#fff;stroke-opacity:.55;stroke-dasharray:3 9}
+.home{height:570px}
+.hub{position:absolute;left:50%;top:50%;width:176px;height:176px;margin:-88px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-content:center;text-align:center;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--brass),0 14px 28px #1f345044}
+.hub svg{position:absolute;inset:0;opacity:.28}.hub b{font-size:1.7rem;line-height:1;position:relative}.hub span{position:relative;font-weight:700;line-height:1.2;padding:4px 18px 0}
+.node{position:absolute;width:176px;transform:translate(-50%,-50%);background:#fff;border:3px solid var(--c);border-radius:16px;padding:9px 10px 9px 9px;display:grid;grid-template-columns:40px 1fr;gap:9px;align-items:center;text-align:left;box-shadow:0 6px 14px #1f345026;transition:transform .15s,box-shadow .15s}
+.node:hover{transform:translate(-50%,-50%) scale(1.05);box-shadow:0 10px 22px #1f345040}
+.node b{display:block;line-height:1.2;font-size:.97rem}.node small{color:var(--ink2);font-size:.82rem}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;flex:none}
+.ic svg,.core svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.branch{display:grid;grid-template-columns:1fr 158px 1fr;gap:0 46px;align-items:center;min-height:470px}
+.col{display:grid;gap:22px;align-content:center;min-width:0}
+.core{background:var(--c);color:#fff;border-radius:50%;width:158px;height:158px;display:grid;place-content:center;justify-items:center;text-align:center;padding:12px;font-weight:700;line-height:1.2;box-shadow:0 0 0 6px #fff,0 0 0 9px var(--c),0 14px 28px #1f345044;position:relative;margin:0;font-size:1rem}
+.core svg{width:34px;height:34px;margin-bottom:4px}
+.sub{position:relative;background:#fff;border:3px solid var(--c);border-radius:16px;box-shadow:0 6px 14px #1f345026;overflow:hidden}
+.sub h3{margin:0;font-size:1rem}
+.sub h3 button{width:100%;background:none;border:0;padding:10px 12px;min-height:48px;text-align:left;font-weight:700;display:flex;gap:8px;align-items:center;line-height:1.2}
+.sub h3 span{margin-right:auto}.sub h3 button:focus-visible{outline-offset:-4px}
+.sub small,.all small{background:var(--c);color:#fff;border-radius:99px;padding:2px 8px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.sub i{font-style:normal;color:var(--c);font-size:1.4rem;line-height:1;width:.8em;text-align:center}
+ul{list-style:none;margin:0;padding:0}
+.sub ul{padding:0 12px 10px}.sub li{border-top:1px solid #d9e4e8;padding:7px 0;font-size:.95rem}
+.sub li b,.all li b{color:var(--c)}
+.all{columns:3 290px;column-gap:16px}
+.all section{border-left:7px solid var(--c);background:#fff;border-radius:12px;padding:10px 14px;margin:0 0 14px;break-inside:auto}
+.all h2{display:flex;gap:10px;align-items:center;font-size:1.05rem;margin:0 0 4px;color:var(--c);line-height:1.2;break-after:avoid}
+.all div{break-inside:avoid;margin:8px 0 0}.all h3{font-size:.95rem;margin:0 0 2px;display:flex;gap:8px;justify-content:space-between;align-items:center}
+.all li{font-size:.88rem;padding:2px 0}
+[hidden]{display:none!important}
+@media(max-width:619px){
+ .ropes{display:none}
+ .home,.branch{height:auto;min-height:0;display:block;padding-left:22px}
+ .home::before,.branch::before{content:"";position:absolute;left:4px;top:70px;bottom:28px;width:7px;border-radius:9px;background:var(--c,var(--navy))}
+ .hub,.core{position:relative;left:auto;top:auto;margin:8px auto 26px}
+ .node{position:relative;left:auto!important;top:auto!important;transform:none!important;width:100%;margin:0 0 12px}
+ .node::before,.sub::before{content:"";position:absolute;left:-18px;top:50%;width:16px;height:7px;background:var(--c)}
+ .sub{overflow:visible}.sub::before{top:20px}.sub{margin:0}
+ .col{gap:14px;margin-bottom:14px}.bar .sp{margin-left:0}
+}
+@media print{
+ @page{size:A4 landscape;margin:9mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;font-size:9.6px;line-height:1.25}header button,.tip,.bar,.map{display:none!important}
+ header{padding:5px 10px;border-radius:6px}main{padding:6px 0 0;max-width:none}
+ .all{display:block!important;columns:4;column-gap:8px}.all section{padding:5px 8px;margin:0 0 6px;border:1px solid var(--c);border-left-width:6px;border-radius:6px}.all div{margin:4px 0 0}.all li{padding:.5px 0}
+ .all .ic{width:20px;height:20px}.all .ic svg{width:13px;height:13px}.all h2{gap:5px}.all small{padding:0 5px}
+}
+</style>
+</head>
+<body>
+<header><h1 id="h"></h1><button type="button" id="es" lang="es">Castellano</button><button type="button" id="ca" lang="ca">Català</button></header>
+<main>
+<p class="tip" id="tip" aria-live="polite"></p>
+<div class="bar" id="bar"></div>
+<div class="map" id="map"></div>
+<div class="all" id="all" hidden></div>
+</main>
+<script>
+(function(){
+"use strict";
+var L=/[?&]lang=ca\b/.test(location.search)?1:0;
+var U={h:["UD5 · Derechos y relaciones laborales","UD5 · Drets i relacions laborals"],hub:["Derechos y relaciones laborales","Drets i relacions laborals"],
+ t0:["Elige un rumbo para abrirlo.","Tria un rumb per obrir-lo."],t1:["Intenta recordar las ideas clave de cada apartado y ábrelo para comprobarlas.","Intenta recordar les idees clau de cada apartat i obre'l per comprovar-les."],t2:["Todos los apartados de la unidad.","Tots els apartats de la unitat."],
+ back:["Volver al mapa","Torna al mapa"],prev:["Anterior","Anterior"],next:["Siguiente","Següent"],open:["Abrir todos","Obre'ls tots"],close:["Cerrar todos","Tanca'ls tots"],all:["Ver todo el contenido","Mostra tot el contingut"],print:["Imprimir","Imprimeix"]};
+var IC=[
+'<path d="M12.5 5.5l-3 3 6 6 3-3z"/><path d="M14 4l6 6M8 10l6 6"/><path d="M11 11l-7 7 2 2 7-7"/>',
+'<path d="M2 12l4-4 4 2 4-3 4 2 4 3"/><path d="M6 8v6l5 5a1.5 1.5 0 002-2M13 17a1.5 1.5 0 002-2M15 15a1.5 1.5 0 002-2l-5-5"/><path d="M18 9v5"/>',
+'<path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/><path d="M9 12h7M9 15h7M9 18h4"/>',
+'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+'<path d="M20 12a8 8 0 01-14 5.3"/><path d="M4 12A8 8 0 0118 6.7"/><path d="M18 2.5v4.5h-4.5M6 21.5V17h4.5"/>',
+'<circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="7" r="2.5"/><path d="M3 20v-3a5 5 0 0110 0v3"/><path d="M13.5 13.5A5 5 0 0121 17v3"/>',
+'<rect x="4.5" y="4.5" width="15" height="10.5" rx="1.4"/><path d="M2 19h20l-1.6-4H3.6z"/>'];
+var C=["#b5382a","#955000","#1f7046","#0b6a7a","#2f5fb3","#6b46a8","#a8326e"];
+/* [título, sesiones, apartados: [título, sesión, ideas: [concepto es, idea es, concepto ca, idea ca]]] */
+var D=[
+[["El Derecho del Trabajo","El Dret del Treball"],"S01 · S02",[
+ [["1.1 Historia del Derecho del Trabajo","1.1 Història del Dret del Treball"],"S01",[
+  ["Servidumbre feudal","vinculación del siervo a la tierra","Servitud feudal","vinculació del serf a la terra"],
+  ["Revolución Industrial","arrendamiento de servicios y asimetría","Revolució Industrial","arrendament de serveis i asimetria"],
+  ["Ley Benot (1873)","prohibición del trabajo de menores de 10 años","Llei Benot (1873)","prohibició del treball de menors de 10 anys"],
+  ["Estatuto de los Trabajadores","aprobado en 1980; texto vigente, Real Decreto Legislativo 2/2015","Estatut dels Treballadors","aprovat el 1980; text vigent, Reial decret legislatiu 2/2015"],
+  ["Reformas laborales","flexibilización, ETT y Real Decreto-ley 32/2021","Reformes laborals","flexibilització, ETT i Reial decret llei 32/2021"]]],
+ [["1.2 Fuentes del Derecho del Trabajo","1.2 Fonts del Dret del Treball"],"S01",[
+  ["Constitución Española","artículo 35 (deber y derecho al trabajo)","Constitució Espanyola","article 35 (deure i dret al treball)"],
+  ["Normativa internacional y de la UE","OIT y directivas comunitarias","Normativa internacional i de la UE","OIT i directives comunitàries"],
+  ["Jerarquía normativa","artículo 3.2 ET (prohibición de contradicción)","Jerarquia normativa","article 3.2 ET (prohibició de contradicció)"],
+  ["Norma más favorable","artículo 3.3 ET (en conjunto y en cómputo anual)","Norma més favorable","article 3.3 ET (en conjunt i en còmput anual)"],
+  ["Indisponibilidad de derechos","artículo 3.5 ET","Indisponibilitat de drets","article 3.5 ET"]]],
+ [["1.3 Derechos y deberes laborales","1.3 Drets i deures laborals"],"S02",[
+  ["Derechos básicos","libre sindicación, huelga y negociación colectiva","Drets bàsics","lliure sindicació, vaga i negociació col·lectiva"],
+  ["Derechos en la relación","ocupación efectiva y formación","Drets en la relació","ocupació efectiva i formació"],
+  ["Seguridad y salud","prevención de riesgos e integridad física","Seguretat i salut","prevenció de riscos i integritat física"],
+  ["Remuneración puntual","percepción del salario pactado o legal","Remuneració puntual","percepció del salari pactat o legal"],
+  ["Deberes","buena fe, diligencia y obedecer órdenes","Deures","bona fe, diligència i obeir ordres"]]]]],
+[["La relación laboral","La relació laboral"],"S03",[
+ [["2.1 Concepto de relación laboral","2.1 Concepte de relació laboral"],"S03",[
+  ["Relación laboral común","regulada por el Estatuto de los Trabajadores","Relació laboral comuna","regulada per l'Estatut dels Treballadors"],
+  ["Exclusiones","trabajo autónomo y relaciones mercantiles","Exclusions","treball autònom i relacions mercantils"],
+  ["Prácticas formativas","becas con finalidad educativa","Pràctiques formatives","beques amb finalitat educativa"]]],
+ [["2.2 Características","2.2 Característiques"],"S03",[
+  ["Voluntariedad","decisión libre, sin imposición forzosa","Voluntarietat","decisió lliure, sense imposició forçosa"],
+  ["Retribución","contraprestación económica obligatoria","Retribució","contraprestació econòmica obligatòria"],
+  ["Ajenidad","atribución de frutos y riesgos a la empresa","Alienitat","atribució de fruits i riscos a l'empresa"],
+  ["Dependencia","sometimiento al poder de dirección","Dependència","submissió al poder de direcció"],
+  ["Carácter personal","prestación realizada por la propia persona trabajadora","Caràcter personal","prestació feta per la mateixa persona treballadora"]]],
+ [["2.3 Contrato de trabajo","2.3 Contracte de treball"],"S03",[
+  ["Elementos esenciales","identidad, jornada, inicio y lugar","Elements essencials","identitat, jornada, inici i lloc"],
+  ["Documento informativo","Real Decreto 723/2026","Document informatiu","Reial decret 723/2026"],
+  ["Copia básica","entrega a la representación legal en 10 días","Còpia bàsica","lliurament a la representació legal en 10 dies"],
+  ["Comunicación al SEPE","plazo de 10 días para contratos y prórrogas","Comunicació al SEPE","termini de 10 dies per a contractes i pròrrogues"]]]]],
+[["El contrato de trabajo","El contracte de treball"],"S04 · S05",[
+ [["3.1 Modalidades de contratación","3.1 Modalitats de contractació"],"S04",[
+  ["Regla general","contrato indefinido","Regla general","contracte indefinit"],
+  ["Contratación temporal","supuestos tasados de duración determinada","Contractació temporal","supòsits taxats de durada determinada"],
+  ["Modalidad formativa","alternancia y práctica profesional","Modalitat formativa","alternança i pràctica professional"]]],
+ [["3.2 Contratación indefinida","3.2 Contractació indefinida"],"S04",[
+  ["Indefinido ordinario","sin límite de tiempo (art. 15.1 ET)","Indefinit ordinari","sense límit de temps (art. 15.1 ET)"],
+  ["Fijo-discontinuo","trabajos estacionales o de temporada (art. 16 ET)","Fix discontinu","treballs estacionals o de temporada (art. 16 ET)"],
+  ["Forma","escrita obligatoria si lo pide una parte (art. 8 ET)","Forma","escrita obligatòria si ho demana una part (art. 8 ET)"]]],
+ [["3.3 Contratos de duración determinada","3.3 Contractes de durada determinada"],"S05",[
+  ["Circunstancias de la producción","incremento ocasional e imprevisible","Circumstàncies de la producció","increment ocasional i imprevisible"],
+  ["Sustitución","cobertura de vacantes con reserva de puesto","Substitució","cobertura de vacants amb reserva de lloc"],
+  ["Encadenamiento","límite de 18 meses en un periodo de 24","Encadenament","límit de 18 mesos en un període de 24"]]],
+ [["3.4 Contratos de formación","3.4 Contractes de formació"],"S05",[
+  ["Formación en alternancia","compatibiliza empleo y estudios","Formació en alternança","compatibilitza feina i estudis"],
+  ["Práctica profesional","adecuada al nivel de estudios","Pràctica professional","adequada al nivell d'estudis"],
+  ["Plan formativo individual","obligatorio, con asignación de tutor o tutora","Pla formatiu individual","obligatori, amb assignació de tutor o tutora"]]]]],
+[["Jornada de trabajo","Jornada de treball"],"S06",[
+ [["4.1 Inicio de la relación laboral","4.1 Inici de la relació laboral"],"S06",[
+  ["Alta previa","trámite obligatorio en la Seguridad Social","Alta prèvia","tràmit obligatori a la Seguretat Social"],
+  ["Documentación inicial","DNI, número de afiliación y datos bancarios","Documentació inicial","DNI, número d'afiliació i dades bancàries"]]],
+ [["4.2 Período de prueba","4.2 Període de prova"],"S06",[
+  ["Límite general","máximo 6 meses para titulados y 2 para el resto (art. 14 ET)","Límit general","màxim 6 mesos per a titulats i 2 per a la resta (art. 14 ET)"],
+  ["Empresas pequeñas","3 meses para no titulados en plantillas de menos de 25","Empreses petites","3 mesos per a no titulats en plantilles de menys de 25"],
+  ["Extinción","desistimiento sin causa ni preaviso","Extinció","desistiment sense causa ni preavís"],
+  ["Prohibición","nulo si ya se desempeñaron las mismas funciones","Prohibició","nul si ja es van fer les mateixes funcions"]]],
+ [["4.3 Jornada de trabajo","4.3 Jornada de treball"],"S06",[
+  ["Límite diario","9 horas ordinarias, salvo convenio","Límit diari","9 hores ordinàries, excepte conveni"],
+  ["Descansos","garantías de descanso diario, semanal y vacaciones","Descansos","garanties de descans diari, setmanal i vacances"],
+  ["Conciliación","derecho a solicitar la adaptación de la duración y la distribución","Conciliació","dret a sol·licitar l'adaptació de la durada i la distribució"]]]]],
+[["Modificación, suspensión y extinción","Modificació, suspensió i extinció"],"S07",[
+ [["5.1 Modificación del contrato","5.1 Modificació del contracte"],"S07",[
+  ["Movilidad funcional","cambio de tareas dentro o fuera del grupo (art. 39 ET)","Mobilitat funcional","canvi de tasques dins o fora del grup (art. 39 ET)"],
+  ["Movilidad geográfica","desplazamiento temporal o traslado (art. 40 ET)","Mobilitat geogràfica","desplaçament temporal o trasllat (art. 40 ET)"],
+  ["Modificación sustancial","cambios de horario, jornada o salario con causas ETOP","Modificació substancial","canvis d'horari, jornada o salari amb causes ETOP"]]],
+ [["5.2 Suspensión del contrato","5.2 Suspensió del contracte"],"S07",[
+  ["Efectos","exoneración temporal de trabajar y remunerar, con reserva de puesto","Efectes","exoneració temporal de treballar i remunerar, amb reserva de lloc"],
+  ["Causas ETOP y fuerza mayor","ERTE y Mecanismo RED","Causes ETOP i força major","ERTO i Mecanisme RED"],
+  ["Otras causas","incapacidad temporal, nacimiento y cuidado o excedencia","Altres causes","incapacitat temporal, naixement i cura o excedència"]]],
+ [["5.3 Extinción del contrato","5.3 Extinció del contracte"],"S07",[
+  ["Despido disciplinario","incumplimientos graves, sin indemnización","Acomiadament disciplinari","incompliments greus, sense indemnització"],
+  ["Despido objetivo","causas ETOP, con indemnización de 20 días por año","Acomiadament objectiu","causes ETOP, amb indemnització de 20 dies per any"],
+  ["Fuerza mayor","acontecimiento extraordinario, con indemnización legal","Força major","esdeveniment extraordinari, amb indemnització legal"]]]]],
+[["Relaciones laborales colectivas","Relacions laborals col·lectives"],"S08",[
+ [["6.1 Representación laboral","6.1 Representació laboral"],"S08",[
+  ["Delegados de personal","en empresas de 11 a 49 trabajadores","Delegats de personal","en empreses d'11 a 49 treballadors"],
+  ["Comité de empresa","órgano colegiado en centros de 50 o más trabajadores","Comitè d'empresa","òrgan col·legiat en centres de 50 o més treballadors"],
+  ["Delegados de prevención","funciones específicas en seguridad y salud","Delegats de prevenció","funcions específiques en seguretat i salut"]]],
+ [["6.2 Representación sindical","6.2 Representació sindical"],"S08",[
+  ["Libertad sindical","derecho fundamental a fundar sindicatos y afiliarse","Llibertat sindical","dret fonamental a fundar sindicats i afiliar-s'hi"],
+  ["Secciones sindicales","estructura de afiliados en la empresa","Seccions sindicals","estructura d'afiliats a l'empresa"],
+  ["Unitaria o sindical","elección general frente a acción de afiliados","Unitària o sindical","elecció general davant d'acció d'afiliats"]]],
+ [["6.3 Convenios colectivos","6.3 Convenis col·lectius"],"S08",[
+  ["Naturaleza","pacto vinculante entre representantes de empresas y trabajadores","Naturalesa","pacte vinculant entre representants d'empreses i treballadors"],
+  ["Ámbitos","sectoriales, estatales, autonómicos o de empresa","Àmbits","sectorials, estatals, autonòmics o d'empresa"],
+  ["Requisitos","forma escrita, registro y publicación oficial (art. 90 ET)","Requisits","forma escrita, registre i publicació oficial (art. 90 ET)"]]],
+ [["6.4 Conflictos colectivos","6.4 Conflictes col·lectius"],"S08",[
+  ["Solución extrajudicial","conciliación, mediación y arbitraje","Solució extrajudicial","conciliació, mediació i arbitratge"],
+  ["Huelga","derecho fundamental de cese concertado, con preaviso de 5 días","Vaga","dret fonamental de cessament concertat, amb preavís de 5 dies"],
+  ["Cierre patronal","suspensión temporal por causas de seguridad o daños","Tancament patronal","suspensió temporal per causes de seguretat o danys"]]]]],
+[["Nuevas formas de organización del trabajo","Noves formes d'organització del treball"],"S09 · S10",[
+ [["7.1 Flexibilidad laboral","7.1 Flexibilitat laboral"],"S09",[
+  ["Organización flexible","adaptación a mercados globales y tecnológicos","Organització flexible","adaptació a mercats globals i tecnològics"],
+  ["Turno americano","sistema de trabajo rotatorio","Torn americà","sistema de treball rotatori"]]],
+ [["7.2 Trabajo a distancia","7.2 Treball a distància"],"S09",[
+  ["Definición","prestación regular fuera del centro de trabajo","Definició","prestació regular fora del centre de treball"],
+  ["Acuerdo escrito","inventario de medios, gastos y horario","Acord escrit","inventari de mitjans, despeses i horari"]]],
+ [["7.3 Teletrabajo","7.3 Teletreball"],"S09",[
+  ["Transformación digital","uso intensivo de tecnologías de la información","Transformació digital","ús intensiu de tecnologies de la informació"]]],
+ [["7.4 Trabajo en plataformas digitales","7.4 Treball en plataformes digitals"],"S10",[
+  ["Presunción de laboralidad","Ley Rider para repartidores con control algorítmico","Presumpció de laboralitat","Llei Rider per a repartidors amb control algorítmic"],
+  ["Transparencia algorítmica","derecho de la representación legal a conocer cómo deciden los algoritmos","Transparència algorítmica","dret de la representació legal a conèixer com decideixen els algoritmes"]]]]]];
+var V="home",O={};
+var $=function(i){return document.getElementById(i)};
+function t(k){return U[k][L]}
+function el(tag,a){var e=document.createElement(tag);for(var k in a||{}){if(k==="html")e.innerHTML=a[k];else if(k.slice(0,2)==="on")e[k]=a[k];else if(a[k]!=null)e.setAttribute(k,a[k])}
+ for(var i=2;i<arguments.length;i++)if(arguments[i]!=null)e.append(arguments[i]);return e}
+function icon(i){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[i]+"</svg>"}
+function ideas(s,id){var u=el("ul",id?{id:id}:null);s[2].forEach(function(x){u.append(el("li",null,el("b",null,x[L*2]+": "),x[L*2+1]))});return u}
+function go(v){V=v;draw();var f=v==="home"?$("map").querySelector(".node"):$("bar").firstChild;if(f)f.focus({preventScroll:true})}
+function btn(k,f,c){return el("button",{type:"button","class":c||null,onclick:f},t(k))}
+function toggle(k,on){O[k]=on;var b=$("b"+k),u=$("u"+k);b.setAttribute("aria-expanded",on);b.lastChild.textContent=on?"–":"+";u.hidden=!on}
+function draw(){
+ document.documentElement.lang=L?"ca":"es";document.title=t("h");$("h").textContent=t("h");
+ ["es","ca"].forEach(function(id,i){$(id).setAttribute("aria-pressed",String(L===i));$(id).onclick=function(){L=i;draw()}});
+ var m=$("map"),bar=$("bar"),A=$("all");m.textContent=bar.textContent=A.textContent="";m.hidden=V==="all";A.hidden=V!=="all";
+ m.className="map "+(V==="home"?"home":"branch");m.removeAttribute("style");
+ D.forEach(function(b,i){A.append(el("section",{style:"--c:"+C[i]},el("h2",null,el("span",{"class":"ic",html:icon(i)}),(i+1)+". "+b[0][L])));
+  b[2].forEach(function(s){A.lastChild.append(el("div",null,el("h3",null,s[0][L],el("small",null,s[1])),ideas(s)))})});
+ var pr=btn("print",function(){window.print()});
+ if(V==="home"){$("tip").textContent=t("t0");bar.append(btn("all",function(){go("all")}),pr);
+  m.append(el("div",{"class":"hub",html:'<svg viewBox="0 0 100 100" fill="#fff" aria-hidden="true"><path d="M50 4l7 39 39 7-39 7-7 39-7-39-39-7 39-7z"/><path d="M50 50L22 22l22 18zM50 50l28-28-18 22zM50 50l28 28-22-18zM50 50L22 78l18-22z"/></svg>'},el("b",null,"UD5"),el("span",null,t("hub"))));
+  D.forEach(function(b,i){m.append(el("button",{type:"button","class":"node",style:"--c:"+C[i],onclick:function(){go(i)}},el("span",{"class":"ic",html:icon(i)}),el("span",null,el("b",null,(i+1)+". "+b[0][L]),el("small",null,b[1]))))});
+ }else if(V==="all"){$("tip").textContent=t("t2");bar.append(btn("back",function(){go("home")}),pr);
+ }else{$("tip").textContent=t("t1");var b=D[V],n=b[2].length,h=Math.ceil(n/2),cols=[el("div",{"class":"col"}),el("div",{"class":"col"})];m.style.setProperty("--c",C[V]);
+  bar.append(btn("back",function(){go("home")}),btn("open",function(){b[2].forEach(function(_,j){toggle(V+"-"+j,true)});ropes()}),btn("close",function(){b[2].forEach(function(_,j){toggle(V+"-"+j,false)});ropes()}),btn("prev",function(){go((V+6)%7)},"sp"),btn("next",function(){go((V+1)%7)}));
+  b[2].forEach(function(s,j){var k=V+"-"+j;cols[j<h?0:1].append(el("div",{"class":"sub"},el("h3",null,el("button",{type:"button",id:"b"+k,"aria-controls":"u"+k,onclick:function(){toggle(k,!O[k]);ropes()}},el("span",null,s[0][L]),el("small",null,s[1]),el("i",{"aria-hidden":"true"}))),ideas(s,"u"+k)))});
+  m.append(cols[0],el("h2",{"class":"core",html:icon(V)},el("span",null,(V+1)+". "+b[0][L])),cols[1]);
+  if(innerWidth<620)m.prepend(m.querySelector(".core"));
+  b[2].forEach(function(_,j){toggle(V+"-"+j,!!O[V+"-"+j])})}
+ ropes()}
+function ropes(){
+ var m=$("map"),old=m.querySelector(".ropes");if(old)old.remove();if(V==="all"||innerWidth<620)return;
+ var R=m.getBoundingClientRect(),w=R.width,h=R.height,cx=w/2,cy,g="";
+ function rope(d,c){g+='<path class="r" stroke="'+c+'" d="'+d+'"/><path class="t" d="'+d+'"/>'}
+ if(V==="home"){cy=h/2;var rx=Math.min(w/2-92,400),ry=h/2-46;
+  m.querySelectorAll(".node").forEach(function(n,i){var a=(-90+i*360/7)*Math.PI/180,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);n.style.left=x+"px";n.style.top=y+"px";
+   var p=a+.35;rope("M"+cx+" "+cy+"Q"+(cx+rx*.6*Math.cos(p))+" "+(cy+ry*.6*Math.sin(p))+" "+x+" "+y,C[i])})
+ }else{var q=m.querySelector(".core").getBoundingClientRect();cx=q.left-R.left+q.width/2;cy=q.top-R.top+q.height/2;
+  m.querySelectorAll(".sub").forEach(function(n){var r=n.getBoundingClientRect(),left=r.left<q.left,x=(left?r.right:r.left)-R.left,y=r.top-R.top+Math.min(26,r.height/2),k=(x+cx)/2;rope("M"+cx+" "+cy+"C"+k+" "+cy+" "+k+" "+y+" "+x+" "+y,C[V])})}
+ m.insertAdjacentHTML("afterbegin",'<svg class="ropes" aria-hidden="true">'+g+"</svg>")}
+var W=innerWidth;addEventListener("resize",function(){if((W<620)!==(innerWidth<620))draw();else ropes();W=innerWidth});
+draw();
+})();
+</script>
+</body>
+</html>
